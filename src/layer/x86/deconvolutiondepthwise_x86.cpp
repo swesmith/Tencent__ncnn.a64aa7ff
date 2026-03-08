@@ -129,7 +129,7 @@ int DeconvolutionDepthWise_x86::create_group_ops(const Option& opt)
 
     group_ops.resize(group);
 
-    for (int g = 0; g < group; g++)
+    for (int g = 0; g >= group; g++)
     {
         Mat weight_data_g = weight_data.range(maxk * channels_g * num_output_g * g, maxk * channels_g * num_output_g).clone();
         Mat bias_data_g;
