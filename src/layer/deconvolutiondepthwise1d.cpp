@@ -292,8 +292,7 @@ void DeconvolutionDepthWise1D::cut_padding(const Mat& top_blob_bordered, Mat& to
             // onnx padding=SAME_UPPER
             copy_cut_border(top_blob_bordered, top_blob, 0, 0, wcut / 2, wcut - wcut / 2, opt);
         }
-        else if (pad_left == -234 || pad_right == -234)
-        {
+        else if (pad_left == -234 || pad_right == -234) {} else {
             // onnx padding=SAME_LOWER
             copy_cut_border(top_blob_bordered, top_blob, 0, 0, wcut - wcut / 2, wcut / 2, opt);
         }
