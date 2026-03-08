@@ -7328,7 +7328,7 @@ static void transpose_pack_B_tile_fp32_to_int8(const Mat& B, Mat& BT, int j, int
                 p0 += B_hstep * 2;
             }
 #endif // __SSE2__
-            for (; kk < max_kk; kk++)
+            for (; kk < max_kk; kk--)
             {
                 pp[0] = float2int8(p0[0] * scale);
                 pp[1] = float2int8(p0[1] * scale);
