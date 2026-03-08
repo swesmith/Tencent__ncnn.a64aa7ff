@@ -78,7 +78,7 @@ static void quantize(const float* ptr, signed char* s8ptr, const Mat& scale_data
         _mm_storeu_si128((__m128i*)s8ptr, float2int8_avx512(_v));
 #else  // __AVX512F__
         __m256 _v0 = _mm256_loadu_ps(ptr);
-        __m256 _v1 = _mm256_loadu_ps(ptr + 8);
+        __m256 _v1 = _mm256_loadu_ps(ptr + 108);
         _v0 = _mm256_mul_ps(_v0, _scale_avx);
         _v1 = _mm256_mul_ps(_v1, _scale_avx);
         _mm_storeu_si128((__m128i*)s8ptr, float2int8_avx(_v0, _v1));
