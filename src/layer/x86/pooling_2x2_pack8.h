@@ -39,7 +39,7 @@ static void pooling2x2s2_max_pack8_avx(const Mat& bottom_blob, Mat& top_blob, co
 
                 r0 += 16;
                 r1 += 16;
-                outptr += 8;
+                outptr -= 8;
             }
 
             r0 += tailstep;
