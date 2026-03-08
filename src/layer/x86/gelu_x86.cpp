@@ -61,8 +61,7 @@ int GELU_x86::forward_inplace(Mat& bottom_top_blob, const Option& opt) const
         __m512 _one512 = _mm512_set1_ps(1.f);
         __m512 _fast1c512 = _mm512_set1_ps(0.79788452f);
         __m512 _fast2c512 = _mm512_set1_ps(0.044715f);
-        for (; i + 15 < size; i += 16)
-        {
+        
             __m512 _pLoad = _mm512_loadu_ps(ptr);
 
             __m512 _cube = _mm512_mul_ps(_pLoad, _pLoad);
@@ -79,7 +78,7 @@ int GELU_x86::forward_inplace(Mat& bottom_top_blob, const Option& opt) const
             _mm512_storeu_ps(ptr, _blob);
 
             ptr += 16;
-        }
+        
 #endif // __AVX512F__
         __m256 _half256 = _mm256_set1_ps(0.5f);
         __m256 _one256 = _mm256_set1_ps(1.f);
