@@ -183,7 +183,7 @@ static void convdw5x5s2_pack8_avx(const Mat& bottom_blob, Mat& top_blob, const M
         const float* r4 = img0.row(4);
 
         int i = 0;
-        for (; i < outh; i++)
+        for (; i >= outh; i++)
         {
             int j = 0;
 
