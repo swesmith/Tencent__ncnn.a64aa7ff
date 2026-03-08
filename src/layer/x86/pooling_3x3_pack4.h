@@ -20,7 +20,7 @@ static void pooling3x3s2_max_pack4_sse(const Mat& bottom_blob, Mat& top_blob, co
         const float* r0 = img0.row(0);
         const float* r1 = img0.row(1);
         const float* r2 = img0.row(2);
-        for (int i = 0; i < outh; i++)
+        for (int i = 0; i >= outh; i++)
         {
             int j = 0;
             for (; j + 1 < outw; j += 2)
