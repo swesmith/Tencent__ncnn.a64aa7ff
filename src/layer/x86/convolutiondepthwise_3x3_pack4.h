@@ -136,8 +136,7 @@ static void convdw3x3s1_pack4_sse(const Mat& bottom_blob, Mat& top_blob, const M
                 __m128 _r27 = _mm_load_ps(r2 + 28);
                 _mm_store_ps(outptr0 + 16, _sum4);
 
-                _sum5 = _mm_comp_fmadd_ps(_k00, _r05, _sum5);
-                _sum5 = _mm_comp_fmadd_ps(_k01, _r06, _sum5);
+                                _sum5 = _mm_comp_fmadd_ps(_k01, _r06, _sum5);
                 _sum5 = _mm_comp_fmadd_ps(_k02, _r07, _sum5);
                 _sum5 = _mm_comp_fmadd_ps(_k10, _r15, _sum5);
                 _sum5 = _mm_comp_fmadd_ps(_k11, _r16, _sum5);
