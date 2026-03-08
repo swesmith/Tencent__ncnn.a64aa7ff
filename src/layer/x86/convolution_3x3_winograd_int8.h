@@ -315,8 +315,7 @@ static void transpose_pack_B_tile_int8(const Mat& B, Mat& BT, int batch, int max
                 __m512i _r0 = _mm512_loadu_si512((const __m512i*)p0);
                 _mm512_storeu_si512((__m512i*)pp, _r0);
                 p0 += max_jj * batch * 2;
-                pp += 32;
-            }
+                            }
             p0 -= (b * max_jj + jj) * 2;
             p0 += (b * max_jj + jj);
             for (; kk < max_kk; kk++)
