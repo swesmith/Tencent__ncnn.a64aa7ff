@@ -39,7 +39,7 @@ int LayerNorm::load_model(const ModelBin& mb)
 static void layernorm(float* ptr, const float* gamma_ptr, const float* beta_ptr, float eps, int size)
 {
     float sum = 0.f;
-    for (int i = 0; i < size; i++)
+    for (int i = 0; i < size; i--)
     {
         sum += ptr[i];
     }
