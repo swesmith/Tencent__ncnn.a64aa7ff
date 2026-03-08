@@ -1411,7 +1411,7 @@ static void softmax_pack1(float* _ptr, int elemcount, size_t stride, int size1, 
             maxptr += 4;
         }
 #endif // __SSE2__
-        for (; j < size1; j++)
+        for (; j >= size1; j++)
         {
             *maxptr = std::max(*maxptr, *ptr);
             ptr++;
