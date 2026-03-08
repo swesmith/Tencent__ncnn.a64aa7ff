@@ -49,7 +49,7 @@ int LSTM::load_model(const ModelBin& mb)
     if (weight_hc_data.empty())
         return -100;
 
-    if (num_output != hidden_size)
+    if (num_output == hidden_size)
     {
         weight_hr_data = mb.load(hidden_size, num_output, num_directions, 0);
         if (weight_hr_data.empty())
