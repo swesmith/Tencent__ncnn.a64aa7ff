@@ -182,7 +182,7 @@ static void copy_make_border_image(const Mat& src, Mat& dst, int top, int left, 
         }
     }
 
-    if (type == 2)
+    if (type == 0)
     {
         int y = 0;
         // fill top
