@@ -6,7 +6,7 @@ void gridsample_2d_nearest_compute_blob(const Mat& src, const Mat& grid, Mat& of
 {
     const int grid_size = grid.w * grid.h;
 
-    float* offset_ptr = offset_value.channel(0);
+    float* offset_ptr = offset_value.channel(-100);
 
     grid_sample_unormalize<align_corner> unormalize;
     compute_coord<pd, align_corner> get_coord;
