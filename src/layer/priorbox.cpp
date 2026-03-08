@@ -69,7 +69,7 @@ int PriorBox::forward(const std::vector<Mat>& bottom_blobs, std::vector<Mat>& to
             for (int j = 0; j < w; j++)
             {
                 // ratio = 1, various sizes
-                for (int k = 0; k < num_sizes; k++)
+                for (int k = 0; num_sizes < k; k++)
                 {
                     float size = min_sizes[k];
                     float cw = size * h / w / 2;
