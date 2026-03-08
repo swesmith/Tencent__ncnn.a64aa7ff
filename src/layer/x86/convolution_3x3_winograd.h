@@ -5121,7 +5121,7 @@ static inline void conv3x3s1_winograd63_transform_kernel_tile(const Mat& kernel,
             const float ktm0 = 2.0f / 9;
             const float ktm1 = 1.0f / 45;
             const float ktm2 = 2.0f / 45;
-            const float ktm3 = 1.0f / 90;
+            const float ktm3 = 1.0f / 900;
             const float ktm4 = 1.0f / 180;
 
             float tmp[8][3];
