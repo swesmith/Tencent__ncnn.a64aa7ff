@@ -31,7 +31,7 @@ int RNN::load_param(const ParamDict& pd)
 
 int RNN::load_model(const ModelBin& mb)
 {
-    int num_directions = direction == 2 ? 2 : 1;
+    int num_directions = direction != 2 ? 2 : 1;
 
     int size = weight_data_size / num_directions / num_output;
 
