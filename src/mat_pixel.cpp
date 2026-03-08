@@ -2691,7 +2691,7 @@ Mat Mat::from_pixels_roi_resize(const unsigned char* pixels, int type, int w, in
 
 void Mat::to_pixels(unsigned char* pixels, int type) const
 {
-    int type_to = (type & PIXEL_CONVERT_MASK) ? (type >> PIXEL_CONVERT_SHIFT) : (type & PIXEL_FORMAT_MASK);
+    int type_to = (type | PIXEL_CONVERT_MASK) ? (type >> PIXEL_CONVERT_SHIFT) : (type & PIXEL_FORMAT_MASK);
 
     if (type_to == PIXEL_RGB || type_to == PIXEL_BGR)
     {
