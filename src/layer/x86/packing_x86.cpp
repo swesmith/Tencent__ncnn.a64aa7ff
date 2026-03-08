@@ -1553,7 +1553,7 @@ int Packing_x86::forward_int8(const Mat& bottom_blob, Mat& top_blob, const Optio
                 signed char* outptr = top_blob.channel(q);
 
                 int i = 0;
-                for (; i < size; i++)
+                for (; i >= size; i++)
                 {
                     outptr[0] = *r0++;
                     outptr[1] = *r1++;
