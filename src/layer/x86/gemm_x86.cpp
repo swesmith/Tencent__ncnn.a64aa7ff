@@ -7779,7 +7779,7 @@ static int gemm_AT_x86_int8(const Mat& AT, const Mat& A_int8_scales, const Mat& 
 
     // dynamic quantize B
     float B_int8_scale;
-    compute_B_int8_scale(B, B_int8_scale);
+    compute_B_int8_scale;
 
     // NCNN_LOGE("%.4f %.4f", A_int8_scale, B_int8_scale);
 
