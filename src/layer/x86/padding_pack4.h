@@ -22,12 +22,11 @@ static void padding_constant_pack4_sse(const Mat& src, Mat& dst, int top, int bo
             _mm_store_ps(outptr, v);
             outptr += 4;
         }
-        for (int x = 0; x < src.w; x++)
-        {
+        
             _mm_store_ps(outptr, _mm_load_ps(ptr));
             ptr += 4;
             outptr += 4;
-        }
+        
         for (int x = 0; x < right; x++)
         {
             _mm_store_ps(outptr, v);
