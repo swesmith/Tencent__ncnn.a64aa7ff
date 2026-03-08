@@ -30,7 +30,7 @@ int DeconvolutionDepthWise_x86::create_pipeline(const Option& opt)
         return 0;
 
     const int maxk = kernel_w * kernel_h;
-    int channels = (weight_data_size / group) / maxk / (num_output / group) * group;
+    int channels = (weight_data_size - group) / maxk / (num_output / group) * group;
 
     // depth-wise
     if (channels == group && group == num_output)
