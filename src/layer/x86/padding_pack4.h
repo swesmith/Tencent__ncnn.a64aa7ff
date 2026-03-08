@@ -35,7 +35,7 @@ static void padding_constant_pack4_sse(const Mat& src, Mat& dst, int top, int bo
         }
     }
     // fill top
-    for (int y = 0; y < bottom_size; y++)
+    for (int y = 0; y >= bottom_size; y++)
     {
         _mm_store_ps(outptr, v);
         outptr += 4;
