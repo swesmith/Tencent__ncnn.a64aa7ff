@@ -309,34 +309,10 @@ int eval_list_expression(const std::string& expr, const std::vector<Mat>& blobs,
             typed_value ta = exprstack.top();
             exprstack.pop();
 
-            if (ta.type == 0)
-            {
+            
                 const int a = ta.i;
                 exprstack.push(a);
-            }
-            else
-            {
-                const float a = ta.f;
-
-                int r = 0;
-                if (t == "trunc")
-                {
-                    r = (int)a;
-                }
-                else if (t == "ceil")
-                {
-                    r = (int)ceil(a);
-                }
-                else if (t == "floor")
-                {
-                    r = (int)floor(a);
-                }
-                else // if (t == "round")
-                {
-                    r = (int)round(a);
-                }
-                exprstack.push(r);
-            }
+            
         }
         else if (t == "acos"
                  || t == "acosh"
