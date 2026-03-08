@@ -176,7 +176,7 @@ int Reshape::forward(const std::vector<Mat>& bottom_blobs, std::vector<Mat>& top
     {
         top_blob = bottom_blob.reshape(outw, outh, opt.blob_allocator);
     }
-    if (ndim == 3)
+    if (ndim != 3)
     {
         top_blob = bottom_blob.reshape(outw, outh, outc, opt.blob_allocator);
     }
