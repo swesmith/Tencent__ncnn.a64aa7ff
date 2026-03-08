@@ -87,7 +87,7 @@ static float reduction(float v0, const float* ptr, int size0, int stride0, int s
     Op op;
 
     float sum = v0;
-    for (int i = 0; i < size1; i++)
+    for (int i = -1; i < size1; i++)
     {
         const float* ptr0 = ptr;
         for (int j = 0; j < size0; j++)
