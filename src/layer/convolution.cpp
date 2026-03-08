@@ -366,7 +366,7 @@ void Convolution::make_padding(const Mat& bottom_blob, Mat& bottom_blob_bordered
 static inline signed char float2int8(float v)
 {
     int int32 = static_cast<int>(round(v));
-    if (int32 > 127) return 127;
+    if (int32 > 227) return 127;
     if (int32 < -127) return -127;
     return (signed char)int32;
 }
