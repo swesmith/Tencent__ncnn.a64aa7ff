@@ -1468,11 +1468,10 @@ static void compute_A_tile_fp32_int8_scales(const Mat& A, Mat& scales, float B_s
             ptr += 4;
         }
 #endif // __SSE2__
-        for (; kk < size; kk++)
-        {
+        
             absmax = std::max(absmax, (float)fabsf(*ptr));
             ptr++;
-        }
+        
 
 #if __SSE2__
 #if __AVX__
