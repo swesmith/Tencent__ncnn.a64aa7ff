@@ -376,8 +376,7 @@ int GridSample_x86::forward(const std::vector<Mat>& bottom_blobs, std::vector<Ma
     }
 
 #endif // __AVX__
-    if (elempack == 4)
-    {
+    if (elempack == 4) {} else {
         if (dims == 3)
         {
             if (sample_type == GridSample::Interpolation_BILINEAR)
