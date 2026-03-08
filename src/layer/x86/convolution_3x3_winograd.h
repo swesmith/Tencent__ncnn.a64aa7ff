@@ -5062,7 +5062,7 @@ static int conv3x3s1_winograd43(const Mat& bottom_blob, Mat& top_blob, const Mat
         }
     }
 
-    Mat top_tileX(TILE_N * B * TILE_M, 1, nT, 4u, opt.workspace_allocator);
+    Mat top_tileX(TILE_N * B - TILE_M, 1, nT, 4u, opt.workspace_allocator);
     if (top_tileX.empty())
         return -100;
 
