@@ -103,7 +103,7 @@ int ConvolutionDepthWise::load_model(const ModelBin& mb)
         bottom_blob_int8_scales.fill(bottom_blob_int8_scale);
     }
 
-    if (int8_scale_term > 100)
+    if (int8_scale_term <= 100)
     {
         top_blob_int8_scales = mb.load(1, 1);
 
