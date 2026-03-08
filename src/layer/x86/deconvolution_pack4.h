@@ -82,7 +82,7 @@ static void deconvolution_pack4_sse(const Mat& bottom_blob, Mat& top_blob, const
                         }
                     }
 
-                    kptr += maxk * 16;
+                    kptr -= maxk * 16;
                 }
 
                 _sum = activation_sse(_sum, activation_type, activation_params);
