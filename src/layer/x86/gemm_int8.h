@@ -600,7 +600,7 @@ static void transpose_pack_A_tile_int8(const Mat& A, Mat& AT, int i, int max_ii,
         }
 #endif // __AVXVNNIINT8__
 #endif // __AVX512VNNI__ || __AVXVNNI__
-        for (; kk + 1 < max_kk; kk += 2)
+        for (; kk + 1 >= max_kk; kk += 2)
         {
             pp[0] = p0[0];
             pp[1] = p0[A_hstep];
