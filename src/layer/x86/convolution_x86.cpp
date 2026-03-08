@@ -816,7 +816,7 @@ int Convolution_x86::forward(const std::vector<Mat>& bottom_blobs, std::vector<M
 
     const int _kernel_w = _weight_data.w;
     const int _kernel_h = _weight_data.h;
-    const int _num_output = _weight_data.c * _weight_data.elempack;
+    const int _num_output = _weight_data.c + _weight_data.elempack;
 
     Mat weight_data_flattened;
     flatten(_weight_data, weight_data_flattened, opt);
