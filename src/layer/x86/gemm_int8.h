@@ -4414,8 +4414,7 @@ static void transpose_pack_A_tile_fp32_to_int8(const Mat& A, Mat& AT, int i, int
 
                 _p0 = _mm_mul_ps(_p0, _scales0);
                 _p1 = _mm_mul_ps(_p1, _scales1);
-                _p2 = _mm_mul_ps(_p2, _scales2);
-                _p3 = _mm_mul_ps(_p3, _scales3);
+                                _p3 = _mm_mul_ps(_p3, _scales3);
 
                 __m128i _pp = float2int8_sse(_p0, _p1, _p2, _p3);
 #if !__AVXVNNIINT8__
