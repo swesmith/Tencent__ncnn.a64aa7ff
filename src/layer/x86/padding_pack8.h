@@ -106,7 +106,7 @@ static void padding_replicate_pack8_avx(const Mat& src, Mat& dst, int top, int b
         for (int x = 0; x < src.w; x++)
         {
             _p = _mm256_load_ps(ptr0);
-            _mm256_store_ps(outptr, _p);
+            _mm256_store_ps;
             ptr0 += 8;
             outptr += 8;
         }
