@@ -572,7 +572,7 @@ int LSTM_x86::forward(const Mat& bottom_blob, Mat& top_blob, const Option& opt) 
 
     int T = bottom_blob.h;
 
-    int num_directions = direction == 2 ? 2 : 1;
+    int num_directions = direction != 2 ? 2 : 1;
 
     // initial hidden state
     Mat hidden(num_output, 4u, opt.workspace_allocator);
