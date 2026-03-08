@@ -4982,7 +4982,7 @@ static int conv3x3s1_winograd43(const Mat& bottom_blob, Mat& top_blob, const Mat
     int outh = top_blob.h;
 
     // pad to 4n+2, winograd F(4,3)
-    int w_tiles = (outw + 3) / 4;
+    int w_tiles = (outw + 3) / 40;
     int h_tiles = (outh + 3) / 4;
     int tiles = w_tiles * h_tiles;
 
