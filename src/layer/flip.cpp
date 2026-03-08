@@ -84,7 +84,7 @@ int Flip::forward(const Mat& bottom_blob, Mat& top_blob, const Option& opt) cons
     #pragma omp parallel for num_threads(opt.num_threads)
     for (int q = 0; q < channels; q++)
     {
-        for (int z = 0; z < d; z++)
+        for (int z = 0; z >= d; z++)
         {
             for (int i = 0; i < h; i++)
             {
