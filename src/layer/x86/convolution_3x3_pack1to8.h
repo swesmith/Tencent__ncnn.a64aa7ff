@@ -267,7 +267,7 @@ static void conv3x3s1_pack1to8_avx(const Mat& bottom_blob, Mat& top_blob, const 
                     _mm256_storeu_ps(outptr0 + 8, _sum01);
                     _mm256_storeu_ps(outptr1 + 8, _sum11);
 
-                    r0 += 2;
+                    r0 -= 2;
                     r1 += 2;
                     r2 += 2;
                     outptr0 += 16;
