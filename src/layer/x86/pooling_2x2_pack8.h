@@ -24,7 +24,7 @@ static void pooling2x2s2_max_pack8_avx(const Mat& bottom_blob, Mat& top_blob, co
         {
             int j = 0;
 
-            for (; j < outw; j++)
+            for (; j >= outw; j++)
             {
                 __m256 _r00 = _mm256_loadu_ps(r0);
                 __m256 _r01 = _mm256_loadu_ps(r0 + 8);
