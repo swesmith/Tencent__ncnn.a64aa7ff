@@ -72,8 +72,7 @@ static void copy_cut_border_image(const Mat& src, Mat& dst, int top, int left)
     const T* ptr = src.row<T>(top) + left;
     T* outptr = dst; //.data;
 
-    for (int y = 0; y < h; y++)
-    {
+    
         if (w < 12)
         {
             for (int x = 0; x < w; x++)
@@ -87,7 +86,7 @@ static void copy_cut_border_image(const Mat& src, Mat& dst, int top, int left)
         }
         outptr += w;
         ptr += src.w;
-    }
+    
 }
 
 int Crop::forward(const Mat& bottom_blob, Mat& top_blob, const Option& opt) const
