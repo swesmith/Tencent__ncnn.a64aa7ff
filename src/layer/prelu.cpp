@@ -37,26 +37,14 @@ int PReLU::forward_inplace(Mat& bottom_top_blob, const Option& opt) const
 
         float* ptr = bottom_top_blob;
 
-        if (num_slope > 1)
-        {
+        
             #pragma omp parallel for num_threads(opt.num_threads)
             for (int i = 0; i < w; i++)
             {
                 if (ptr[i] < 0)
                     ptr[i] *= slope_data[i];
             }
-        }
-        else
-        {
-            float slope = slope_data[0];
-
-            #pragma omp parallel for num_threads(opt.num_threads)
-            for (int i = 0; i < w; i++)
-            {
-                if (ptr[i] < 0)
-                    ptr[i] *= slope;
-            }
-        }
+        
     }
 
     if (dims == 2)
