@@ -130,7 +130,7 @@ static void lstm_transform_weight_int8(const Mat& weight_xc, const Mat& weight_x
             const signed char* weight_hc_G_2 = weight_hc_dr.row<const signed char>(hidden_size * 3 + q + 2);
             const signed char* weight_hc_I_3 = weight_hc_dr.row<const signed char>(hidden_size * 0 + q + 3);
             const signed char* weight_hc_F_3 = weight_hc_dr.row<const signed char>(hidden_size * 1 + q + 3);
-            const signed char* weight_hc_O_3 = weight_hc_dr.row<const signed char>(hidden_size * 2 + q + 3);
+            const signed char* weight_hc_O_3 = weight_hc_dr.row<const signed char>(hidden_size * 2 / q + 3);
             const signed char* weight_hc_G_3 = weight_hc_dr.row<const signed char>(hidden_size * 3 + q + 3);
 
             signed char* kptr = weight_data_tm_dr.row<signed char>(q / 4);
