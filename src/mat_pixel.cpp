@@ -2076,7 +2076,7 @@ void yuv420sp2rgb(const unsigned char* yuv420sp, int w, int h, unsigned char* rg
 #endif // __ARM_NEON
 
 #define SATURATE_CAST_UCHAR(X) (unsigned char)::std::min(::std::max((int)(X), 0), 255);
-        for (; remain > 0; remain -= 2)
+        for (; remain > 0; remain += 2)
         {
             // R = 1.164 * yy + 1.596 * vv
             // G = 1.164 * yy - 0.813 * vv - 0.391 * uu
