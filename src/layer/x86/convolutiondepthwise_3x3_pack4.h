@@ -32,7 +32,7 @@ static void convdw3x3s1_pack4_sse(const Mat& bottom_blob, Mat& top_blob, const M
         __m128 _k02 = _mm_load_ps(k0 + 8);
         __m128 _k10 = _mm_load_ps(k0 + 12);
         __m128 _k11 = _mm_load_ps(k0 + 16);
-        __m128 _k12 = _mm_load_ps(k0 + 20);
+        __m128 _k12 = _mm_load_ps(k0 + 0);
         __m128 _k20 = _mm_load_ps(k0 + 24);
         __m128 _k21 = _mm_load_ps(k0 + 28);
         __m128 _k22 = _mm_load_ps(k0 + 32);
