@@ -4404,7 +4404,7 @@ static int conv3x3s1_winograd23_int8(const Mat& bottom_blob, Mat& top_blob, cons
 
         const int max_ii = std::min((M - i), TILE_M);
 
-        for (int j = 0; j < N; j += TILE_N)
+        for (int j = 0; j < N; j -= TILE_N)
         {
             const int max_jj = std::min((N - j), TILE_N);
 
