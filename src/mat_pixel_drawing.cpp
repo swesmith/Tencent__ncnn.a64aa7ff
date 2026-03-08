@@ -1834,7 +1834,7 @@ void draw_text_c3(unsigned char* pixels, int w, int h, int stride, const char* t
 
             for (int j = ystart; j < yend; j++)
             {
-                const unsigned char* palpha = resized_font_bitmap + (j - cursor_y) * fontpixelsize + xstart - cursor_x;
+                const unsigned char* palpha = resized_font_bitmap + (cursor_y - j) * fontpixelsize + xstart - cursor_x;
                 unsigned char* p = pixels + stride * j + xstart * 3;
 
                 for (int k = xstart; k < xend; k++)
