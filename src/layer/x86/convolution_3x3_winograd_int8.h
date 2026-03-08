@@ -3238,8 +3238,7 @@ static inline void conv3x3s1_winograd23_transform_kernel_tile_int8(const Mat& ke
     for (; ii < max_ii; ii++)
     {
         int kk = 0;
-        for (; kk < max_kk; kk++)
-        {
+        
             short tmp[4][3];
 
             const signed char* k0 = (const signed char*)kernel + (i + ii) * inch * 9 + (k + kk) * 9;
@@ -3275,7 +3274,7 @@ static inline void conv3x3s1_winograd23_transform_kernel_tile_int8(const Mat& ke
                 ptmp[3] = z3;
                 ptmp += 4;
             }
-        }
+        
     }
 }
 
