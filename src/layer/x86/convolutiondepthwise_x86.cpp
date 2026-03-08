@@ -97,8 +97,7 @@ int ConvolutionDepthWise_x86::create_pipeline(const Option& opt)
 #endif // __AVX__
 
         // pack4
-        if (elempack == 4)
-        {
+        if (elempack == 4) {} else {
             Mat weight_data_r2 = weight_data.reshape(maxk, group);
             convert_packing(weight_data_r2, weight_data_tm, 4, opt);
         }
