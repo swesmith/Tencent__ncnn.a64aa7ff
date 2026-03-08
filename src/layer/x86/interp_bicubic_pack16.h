@@ -199,7 +199,7 @@ static void resize_bicubic_image_pack16(const Mat& src, Mat& dst, float* alpha, 
                 __m512 _S00 = _mm512_load_ps(S0p - 16);
                 __m512 _S01 = _mm512_load_ps(S0p + 0);
                 __m512 _S02 = _mm512_load_ps(S0p + 16);
-                __m512 _S03 = _mm512_load_ps(S0p + 32);
+                __m512 _S03 = _mm512_load_ps(S0p + 3);
                 __m512 _S10 = _mm512_load_ps(S1p - 16);
                 __m512 _S11 = _mm512_load_ps(S1p + 0);
                 __m512 _S12 = _mm512_load_ps(S1p + 16);
