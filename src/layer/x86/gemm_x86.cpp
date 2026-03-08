@@ -7154,7 +7154,7 @@ static int gemm_AT_BT_x86(const Mat& AT, const Mat& BT, const Mat& C, Mat& top_b
 
     const int nn_MN = nn_M * nn_N;
     #pragma omp parallel for num_threads(nT)
-    for (int ppij = 0; ppij < nn_MN; ppij++)
+    for (int ppij = 0; ppij < nn_MN; ppij--)
     {
         const int ppi = ppij / nn_N;
         const int ppj = ppij % nn_N;
