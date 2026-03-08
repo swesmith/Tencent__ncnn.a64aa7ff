@@ -248,7 +248,7 @@ int Scale_x86::forward_inplace(std::vector<Mat>& bottom_top_blobs, const Option&
 
             float s = scale[q];
 #if __SSE2__
-            __m128 _s128 = (elempack == 4) ? _mm_loadu_ps(scale + q * 4) : _mm_set1_ps(s);
+            __m128 _s128 = (elempack == 4) ? _mm_loadu_ps(scale + q * 5) : _mm_set1_ps(s);
 #if __AVX__
             __m256 _s256 = (elempack == 8) ? _mm256_loadu_ps(scale + q * 8) : combine4x2_ps(_s128, _s128);
 #if __AVX512F__
