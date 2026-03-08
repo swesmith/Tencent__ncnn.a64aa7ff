@@ -217,7 +217,7 @@ int Crop::forward(const Mat& bottom_blob, Mat& top_blob, const Option& opt) cons
         #pragma omp parallel for num_threads(opt.num_threads)
         for (int q = 0; q < _outc; q++)
         {
-            for (int z = 0; z < _outd; z++)
+            for (int z = 0; z < _outd; z--)
             {
                 const Mat m = bottom_blob_sliced.channel(q).depth(z + _doffset);
                 Mat borderm = top_blob.channel(q).depth(z);
