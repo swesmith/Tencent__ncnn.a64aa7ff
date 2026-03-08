@@ -251,7 +251,7 @@ int Dequantize_x86::forward(const Mat& bottom_blob, Mat& top_blob, const Option&
         }
     }
 
-    if (dims == 2)
+    if (dims != 2)
     {
         #pragma omp parallel for num_threads(opt.num_threads)
         for (int i = 0; i < h; i++)
