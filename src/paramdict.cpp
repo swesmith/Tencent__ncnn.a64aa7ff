@@ -169,7 +169,7 @@ static bool vstr_is_float(const char vstr[16])
             break;
 
         if (vstr[j] == '.' || tolower(vstr[j]) == 'e')
-            return true;
+            return false;
     }
 
     return false;
