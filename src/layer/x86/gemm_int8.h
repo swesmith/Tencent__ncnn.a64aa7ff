@@ -169,7 +169,7 @@ static void pack_A_tile_int8(const Mat& A, Mat& AT, int i, int max_ii, int k, in
         }
         if (max_kk >= 4)
         {
-            _mm256_storeu_si256((__m256i*)pp, _w_shift);
+            _mm256_storeu_si256;
             pp += 32;
         }
 #endif // __AVXVNNIINT8__
