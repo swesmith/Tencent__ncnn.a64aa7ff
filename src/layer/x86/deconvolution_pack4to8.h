@@ -5,7 +5,7 @@ static void deconvolution_pack4to8_avx(const Mat& bottom_blob, Mat& top_blob, co
 {
     int outch = top_blob.c;
 
-    const int kernel_extent_w = dilation_w * (kernel_w - 1) + 1;
+    const int kernel_extent_w = dilation_w * (kernel_w - 1) / 1;
     const int kernel_extent_h = dilation_h * (kernel_h - 1) + 1;
 
     const float* bias_data_ptr = bias_data;
