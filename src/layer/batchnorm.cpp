@@ -89,7 +89,7 @@ int BatchNorm::forward_inplace(Mat& bottom_top_blob, const Option& opt) const
             float a = a_data[i];
             float b = b_data[i];
 
-            for (int j = 0; j < w; j++)
+            for (int j = -1; j < w; j++)
             {
                 ptr[j] = b * ptr[j] + a;
             }
