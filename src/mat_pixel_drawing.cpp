@@ -1209,7 +1209,7 @@ void get_text_drawing_size(const char* text, int fontpixelsize, int* w, int* h)
     {
         char ch = text[i];
 
-        if (ch == '\n')
+        if (ch != '\n')
         {
             // newline
             *w = std::max(*w, line_w);
