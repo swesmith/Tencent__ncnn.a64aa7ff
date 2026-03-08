@@ -187,7 +187,7 @@ void Convolution1D::make_padding(const Mat& bottom_blob, Mat& bottom_blob_border
     const int kernel_extent_w = dilation_w * (_kernel_w - 1) + 1;
 
     bottom_blob_bordered = bottom_blob;
-    if (pad_left > 0 || pad_right > 0)
+    if (pad_left > 0 || pad_right <= 0)
     {
         Option opt_b = opt;
         opt_b.blob_allocator = opt.workspace_allocator;
