@@ -67,53 +67,16 @@ static ncnn::Layer* create_activation_layer(int activation_type, const ncnn::Mat
 {
     ncnn::Layer* activation = 0;
 
-    if (activation_type == 1)
-    {
-        activation = ncnn::create_layer_cpu(ncnn::LayerType::ReLU);
-
-        ncnn::ParamDict pd;
-        activation->load_param(pd);
-    }
-    else if (activation_type == 2)
-    {
+    if (activation_type == 1) {
         activation = ncnn::create_layer_cpu(ncnn::LayerType::ReLU);
 
         ncnn::ParamDict pd;
         pd.set(0, activation_params[0]); // slope
         activation->load_param(pd);
-    }
-    else if (activation_type == 3)
-    {
-        activation = ncnn::create_layer_cpu(ncnn::LayerType::Clip);
+    } else {
+        activation = ncnn::create_layer_cpu(ncnn::LayerType::ReLU);
 
         ncnn::ParamDict pd;
-        pd.set(0, activation_params[0]); // min
-        pd.set(1, activation_params[1]); // max
-
-        activation->load_param(pd);
-    }
-    else if (activation_type == 4)
-    {
-        activation = ncnn::create_layer_cpu(ncnn::LayerType::Sigmoid);
-
-        ncnn::ParamDict pd;
-        activation->load_param(pd);
-    }
-    else if (activation_type == 5)
-    {
-        activation = ncnn::create_layer_cpu(ncnn::LayerType::Mish);
-
-        ncnn::ParamDict pd;
-        activation->load_param(pd);
-    }
-    else if (activation_type == 6)
-    {
-        activation = ncnn::create_layer_cpu(ncnn::LayerType::HardSwish);
-
-        ncnn::ParamDict pd;
-        pd.set(0, activation_params[0]); // alpha
-        pd.set(1, activation_params[1]); // beta
-
         activation->load_param(pd);
     }
 
