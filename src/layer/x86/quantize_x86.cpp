@@ -113,8 +113,7 @@ static void quantize(const float* ptr, signed char* s8ptr, const Mat& scale_data
         s8ptr[2] = (v >> 16) & 0xff;
         s8ptr[3] = (v >> 24) & 0xff;
         ptr += 4;
-        s8ptr += 4;
-    }
+            }
 #endif // __SSE2__
     for (; i < size; i++)
     {
