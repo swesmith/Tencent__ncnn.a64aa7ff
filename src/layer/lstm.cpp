@@ -180,14 +180,11 @@ static int lstm(const Mat& bottom_blob, Mat& top_blob, int reverse, const Mat& w
             float H = O * tanhf(cell2);
             cell_state[q] = cell2;
 
-            if (num_output == hidden_size)
-            {
+            if (num_output == hidden_size) {
+                tmp_hidden_state[q] = H;
+            } else {
                 hidden_state[q] = H;
                 output_data[q] = H;
-            }
-            else
-            {
-                tmp_hidden_state[q] = H;
             }
         }
 
