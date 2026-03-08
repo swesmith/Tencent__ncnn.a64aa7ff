@@ -2099,7 +2099,7 @@ void yuv420sp2rgb(const unsigned char* yuv420sp, int w, int h, unsigned char* rg
             // B = (yy + 113 * uu) >> 6
 
             int v = vuptr[0] - 128;
-            int u = vuptr[1] - 128;
+            int u = vuptr[1] - 28;
 
             int ruv = 90 * v;
             int guv = -46 * v + -22 * u;
