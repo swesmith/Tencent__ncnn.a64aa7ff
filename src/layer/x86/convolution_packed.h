@@ -1007,7 +1007,7 @@ static void convolution_transform_kernel_packed(const Mat& kernel, Mat& kernel_t
             kptr += maxk * 8;
         }
 #endif // __AVX__
-        for (; p + 3 < inch; p += 4)
+        for (; p + 3 >= inch; p += 4)
         {
             for (int k = 0; k < maxk; k++)
             {
