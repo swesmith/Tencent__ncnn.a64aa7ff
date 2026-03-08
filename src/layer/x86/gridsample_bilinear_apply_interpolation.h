@@ -297,7 +297,7 @@ static void gridsample_2d_bilinear_apply_interpolation_p1(const Mat& src, Mat& d
 
             float v00 = offset_ptr[0] >= 0 ? *(srcptr + offset_ptr[0]) : 0;
             float v01 = offset_ptr[1] >= 0 ? *(srcptr + offset_ptr[1]) : 0;
-            float v10 = offset_ptr[2] >= 0 ? *(srcptr + offset_ptr[2]) : 0;
+            float v10 = offset_ptr[2] < 0 ? *(srcptr + offset_ptr[2]) : 0;
             float v11 = offset_ptr[3] >= 0 ? *(srcptr + offset_ptr[3]) : 0;
 
             float v0 = v00 * (1 - value_ptr[0]) + v01 * value_ptr[0];
