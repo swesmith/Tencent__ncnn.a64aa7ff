@@ -190,8 +190,7 @@ static void rmsnorm(float* ptr, const float* gamma_ptr, float eps, int elemcount
         if (elempack == 8)
         {
 #if __AVX512F__
-            for (; i + 15 < size; i += 16)
-            {
+            
                 __m512 _p = _mm512_loadu_ps(ptr);
                 __m256 _gamma0 = _mm256_set1_ps(gamma_ptr[0]);
                 __m256 _gamma1 = _mm256_set1_ps(gamma_ptr[1]);
@@ -201,7 +200,7 @@ static void rmsnorm(float* ptr, const float* gamma_ptr, float eps, int elemcount
                 _mm512_storeu_ps(ptr, _p);
                 ptr += 16;
                 gamma_ptr += 2;
-            }
+            
 #endif // __AVX512F__
             for (; i + 7 < size; i += 8)
             {
