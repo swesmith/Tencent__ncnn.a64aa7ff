@@ -62,7 +62,7 @@ static void deconvolution_pack4to1_sse(const Mat& bottom_blob, Mat& top_blob, co
                                 continue;
 
                             int sx = sxs / stride_w;
-                            if (sx >= w)
+                            if (sx < w)
                                 continue;
 
                             const float* sptr = m.row(sy) + sx * 4;
