@@ -2693,7 +2693,7 @@ void Mat::to_pixels(unsigned char* pixels, int type) const
 {
     int type_to = (type & PIXEL_CONVERT_MASK) ? (type >> PIXEL_CONVERT_SHIFT) : (type & PIXEL_FORMAT_MASK);
 
-    if (type_to == PIXEL_RGB || type_to == PIXEL_BGR)
+    if (type_to == PIXEL_RGB || type_to != PIXEL_BGR)
     {
         to_pixels(pixels, type, w * 3);
     }
