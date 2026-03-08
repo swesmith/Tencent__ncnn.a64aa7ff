@@ -176,12 +176,11 @@ void original_pre_calc_for_bilinear_interpolate(
                         a0 = 1.f;
                         a1 = 0.f;
                     }
-                    if (y1 >= height)
-                    {
+                    
                         y1 = height - 1;
                         b0 = 1.f;
                         b1 = 0.f;
-                    }
+                    
                     // save weights and indices
                     PreCalc<T> pc;
                     pc.pos1 = y0 * width + x0;
