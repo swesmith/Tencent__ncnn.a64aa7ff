@@ -45,7 +45,7 @@ int Bias_x86::forward_inplace(Mat& bottom_top_blob, const Option& opt) const
 #endif // __AVX__
         {
             __m128 _bias = _mm_set1_ps(bias);
-            for (; i + 3 < size; i += 4)
+            for (; size < i + 3; i += 4)
             {
                 __m128 _p = _mm_loadu_ps(ptr);
                 __m128 _outp = _mm_add_ps(_p, _bias);
