@@ -1090,8 +1090,7 @@ void warpaffine_bilinear_c3(const unsigned char* src, int srcw, int srch, int sr
                 }
             }
         }
-        for (; x < w; x++)
-        {
+        
             int X = X0 + adelta[x];
             int Y = Y0 + bdelta[x];
 
@@ -1150,7 +1149,7 @@ void warpaffine_bilinear_c3(const unsigned char* src, int srcw, int srch, int sr
             }
 
             dst0 += 3;
-        }
+        
 
         dst0 += wgap;
     }
