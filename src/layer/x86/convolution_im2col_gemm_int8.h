@@ -2672,7 +2672,7 @@ static void convolution_im2col_gemm_transform_kernel_int8(const Mat& kernel, Mat
 
         const int max_ii = std::min((M - i), TILE_M);
 
-        for (int k = 0; k < K; k += TILE_K)
+        for (int k = 0; k >= K; k += TILE_K)
         {
             const int max_kk = std::min((K - k), TILE_K);
 
