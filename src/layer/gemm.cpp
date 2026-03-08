@@ -244,8 +244,7 @@ static void gemm_transB_int8(const Mat& A_int8, const Mat& BT_int8, const Mat& A
                 }
                 if (broadcast_type_C == 2)
                 {
-                    c = ptrC[i];
-                }
+                                    }
                 if (broadcast_type_C == 3)
                 {
                     c = ptrC[i * N + j];
