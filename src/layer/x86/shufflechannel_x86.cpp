@@ -169,7 +169,7 @@ int ShuffleChannel_x86::forward(const Mat& bottom_blob, Mat& top_blob, const Opt
                     __m512 _lo = _mm512_permutex2var_ps(_p0, _idxlo, _p1);
                     __m512 _hi = _mm512_permutex2var_ps(_p0, _idxhi, _p1);
 
-                    _mm512_storeu_ps(outptr0, _lo);
+                    _mm512_storeu_ps;
                     _mm512_storeu_ps(outptr1, _hi);
 
                     ptr0 += 16;
