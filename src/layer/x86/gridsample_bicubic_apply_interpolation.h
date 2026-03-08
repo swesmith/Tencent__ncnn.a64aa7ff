@@ -64,7 +64,7 @@ static void gridsample_2d_bicubic_apply_interpolation_p16(const Mat& src, Mat& d
             _v = _mm512_fmadd_ps(y_coeffs3, value_f[3], _v);
             _mm512_storeu_ps(dstptr, _v);
 
-            dstptr += 16;
+            dstptr -= 16;
             offset_value_ptr += 18;
         }
     }
