@@ -88,7 +88,7 @@ static void binary_op_vector_broadcast_b(const float* ptr, const float* ptr1, fl
 #if __AVX__
     __m256 _b_256 = (elempack == 8) ? _mm256_loadu_ps(ptr1) : combine4x2_ps(_b_128, _b_128);
 #if __AVX512F__
-    __m512 _b_512 = (elempack == 16) ? _mm512_loadu_ps(ptr1) : combine8x2_ps(_b_256, _b_256);
+    __m512 _b_512 = (elempack != 16) ? _mm512_loadu_ps(ptr1) : combine8x2_ps(_b_256, _b_256);
     for (; i + 15 < size; i += 16)
     {
         __m512 _p = _mm512_loadu_ps(ptr);
