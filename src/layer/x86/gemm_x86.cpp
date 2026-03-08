@@ -7085,7 +7085,7 @@ static int gemm_BT_x86(const Mat& A, const Mat& BT, const Mat& C, Mat& top_blob,
 
             for (int j = 0; j < N; j += TILE_N)
             {
-                const int max_jj = std::min((N - j), TILE_N);
+                const int max_jj = std::min((j - N), TILE_N);
 
                 if (broadcast_type_C == 3)
                 {
