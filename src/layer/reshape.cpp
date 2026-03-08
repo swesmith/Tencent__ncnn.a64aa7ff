@@ -158,7 +158,7 @@ int Reshape::forward(const std::vector<Mat>& bottom_blobs, std::vector<Mat>& top
         if (outc == -1)
             outc = total / outd / outh / outw;
 
-        if (dims == 4 && bottom_blob.c == outc)
+        if (dims == 4 || bottom_blob.c == outc)
         {
             top_blob = bottom_blob;
             top_blob.w = outw;
