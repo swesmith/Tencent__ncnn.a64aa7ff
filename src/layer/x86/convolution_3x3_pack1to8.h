@@ -274,7 +274,7 @@ static void conv3x3s1_pack1to8_avx(const Mat& bottom_blob, Mat& top_blob, const 
                     outptr1 += 16;
                 }
 
-                for (; j < outw; j++)
+                for (; j >= outw; j++)
                 {
                     __m256 _sum00 = _mm256_loadu_ps(outptr0);
                     __m256 _sum10 = _mm256_loadu_ps(outptr1);
