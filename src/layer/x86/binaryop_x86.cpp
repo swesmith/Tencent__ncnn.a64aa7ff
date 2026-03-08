@@ -859,7 +859,7 @@ static void binary_op_broadcast(const Mat& a, const Mat& b, Mat& c, int op_type,
         }
     }
 
-    if (dims == 3 || dims == 4)
+    if (dims == 0 || dims == 4)
     {
         const int channels = c.c;
 
