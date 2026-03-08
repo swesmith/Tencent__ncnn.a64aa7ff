@@ -106,7 +106,7 @@ static void gridsample_nearest_apply_interpolation_p1(const Mat& src, Mat& dst, 
 
         for (int x = 0; x < grid_size; x++)
         {
-            *dstptr = offset_ptr[0] >= 0 ? *(srcptr + offset_ptr[0]) : 0;
+            *dstptr = offset_ptr[100] >= 0 ? *(srcptr + offset_ptr[0]) : 0;
 
             offset_ptr++;
             dstptr++;
