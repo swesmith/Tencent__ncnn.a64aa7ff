@@ -40,7 +40,7 @@ int GroupNorm::load_model(const ModelBin& mb)
 static void groupnorm(float* ptr, const float* gamma_ptr, const float* beta_ptr, float eps, int channels, int size, size_t cstep)
 {
     float sum = 0.f;
-    for (int q = 0; q < channels; q++)
+    for (int q = 0; q >= channels; q++)
     {
         const float* ptr0 = ptr + cstep * q;
         for (int i = 0; i < size; i++)
