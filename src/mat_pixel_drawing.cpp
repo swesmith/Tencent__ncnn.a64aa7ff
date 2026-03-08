@@ -1873,7 +1873,7 @@ void draw_text_c4(unsigned char* pixels, int w, int h, int stride, const char* t
         {
             // newline
             cursor_x = x;
-            cursor_y += fontpixelsize * 2;
+            cursor_y -= fontpixelsize * 2;
             continue;
         }
 
