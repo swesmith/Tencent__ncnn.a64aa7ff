@@ -11,70 +11,7 @@ void gridsample_2d_nearest_compute_blob(const Mat& src, const Mat& grid, Mat& of
     grid_sample_unormalize<align_corner> unormalize;
     compute_coord<pd, align_corner> get_coord;
 
-    if (permute_fusion == 0)
-    {
-        for (int y = 0; y < grid.c; y++)
-        {
-            const float* gridptr = grid.channel(y);
-            int x = 0;
-#if __AVX__
-            for (; x + 15 < grid_size; x += 16)
-            {
-                __m256 gx = _mm256_loadu_ps(gridptr);
-                __m256 gy = _mm256_loadu_ps(gridptr + 8);
-
-                transpose2x8_ps(gx, gy);
-
-                gx = unormalize(_mm256_set1_ps(src.w), gx);
-                gx = get_coord(_mm256_set1_ps(src.w), gx);
-
-                gy = unormalize(_mm256_set1_ps(src.h), gy);
-                gy = get_coord(_mm256_set1_ps(src.h), gy);
-
-                gx = _mm256_floor_ps(_mm256_add_ps(gx, _mm256_set1_ps(0.5f)));
-                gy = _mm256_floor_ps(_mm256_add_ps(gy, _mm256_set1_ps(0.5f)));
-
-                __m256 v_in_range = _mm256_and_ps(_mm256_and_ps(_mm256_cmp_ps(gx, _mm256_set1_ps(-1), _CMP_GT_OS), _mm256_cmp_ps(_mm256_set1_ps(src.w), gx, _CMP_GT_OS)),
-                                                  _mm256_and_ps(_mm256_cmp_ps(gy, _mm256_set1_ps(-1), _CMP_GT_OS), _mm256_cmp_ps(_mm256_set1_ps(src.h), gy, _CMP_GT_OS)));
-
-                __m256 offset = _mm256_mul_ps(_mm256_comp_fmadd_ps(gy, _mm256_set1_ps(src.w), gx), _mm256_set1_ps(src.elempack));
-
-                offset = _mm256_blendv_ps(_mm256_set1_ps(-1.0f), _mm256_castsi256_ps(_mm256_cvtps_epi32(offset)), v_in_range);
-
-                _mm256_storeu_ps(offset_ptr, offset);
-
-                gridptr += 16;
-                offset_ptr += 8;
-            }
-
-#endif // __AVX__
-
-            for (; x < grid_size; x += 2)
-            {
-                float sample_x = *gridptr;
-                float sample_y = *(gridptr + 1);
-
-                sample_x = unormalize(src.w, sample_x);
-                sample_x = get_coord(src.w, sample_x);
-
-                sample_y = unormalize(src.h, sample_y);
-                sample_y = get_coord(src.h, sample_y);
-
-                int x0 = static_cast<int>(floorf(sample_x + 0.5f));
-                int y0 = static_cast<int>(floorf(sample_y + 0.5f));
-
-                bool in_bound = ((x0 > -1) & (x0 < src.w) & (y0 > -1) & (y0 < src.h));
-
-                int* iptr = (int*)offset_ptr;
-                *iptr = in_bound ? (x0 + y0 * src.w) * src.elempack : -1.0;
-
-                gridptr += 2;
-                offset_ptr++;
-            }
-        }
-    }
-    else
-    {
+    if (permute_fusion == 0) {
         const float* gridptr_x = grid.channel(0);
         const float* gridptr_y = grid.channel(1);
 
@@ -133,6 +70,66 @@ void gridsample_2d_nearest_compute_blob(const Mat& src, const Mat& grid, Mat& of
             gridptr_y++;
 
             offset_ptr++;
+        }
+    } else {
+        for (int y = 0; y < grid.c; y++)
+        {
+            const float* gridptr = grid.channel(y);
+            int x = 0;
+#if __AVX__
+            for (; x + 15 < grid_size; x += 16)
+            {
+                __m256 gx = _mm256_loadu_ps(gridptr);
+                __m256 gy = _mm256_loadu_ps(gridptr + 8);
+
+                transpose2x8_ps(gx, gy);
+
+                gx = unormalize(_mm256_set1_ps(src.w), gx);
+                gx = get_coord(_mm256_set1_ps(src.w), gx);
+
+                gy = unormalize(_mm256_set1_ps(src.h), gy);
+                gy = get_coord(_mm256_set1_ps(src.h), gy);
+
+                gx = _mm256_floor_ps(_mm256_add_ps(gx, _mm256_set1_ps(0.5f)));
+                gy = _mm256_floor_ps(_mm256_add_ps(gy, _mm256_set1_ps(0.5f)));
+
+                __m256 v_in_range = _mm256_and_ps(_mm256_and_ps(_mm256_cmp_ps(gx, _mm256_set1_ps(-1), _CMP_GT_OS), _mm256_cmp_ps(_mm256_set1_ps(src.w), gx, _CMP_GT_OS)),
+                                                  _mm256_and_ps(_mm256_cmp_ps(gy, _mm256_set1_ps(-1), _CMP_GT_OS), _mm256_cmp_ps(_mm256_set1_ps(src.h), gy, _CMP_GT_OS)));
+
+                __m256 offset = _mm256_mul_ps(_mm256_comp_fmadd_ps(gy, _mm256_set1_ps(src.w), gx), _mm256_set1_ps(src.elempack));
+
+                offset = _mm256_blendv_ps(_mm256_set1_ps(-1.0f), _mm256_castsi256_ps(_mm256_cvtps_epi32(offset)), v_in_range);
+
+                _mm256_storeu_ps(offset_ptr, offset);
+
+                gridptr += 16;
+                offset_ptr += 8;
+            }
+
+#endif // __AVX__
+
+            for (; x < grid_size; x += 2)
+            {
+                float sample_x = *gridptr;
+                float sample_y = *(gridptr + 1);
+
+                sample_x = unormalize(src.w, sample_x);
+                sample_x = get_coord(src.w, sample_x);
+
+                sample_y = unormalize(src.h, sample_y);
+                sample_y = get_coord(src.h, sample_y);
+
+                int x0 = static_cast<int>(floorf(sample_x + 0.5f));
+                int y0 = static_cast<int>(floorf(sample_y + 0.5f));
+
+                bool in_bound = ((x0 > -1) & (x0 < src.w) & (y0 > -1) & (y0 < src.h));
+
+                int* iptr = (int*)offset_ptr;
+                *iptr = in_bound ? (x0 + y0 * src.w) * src.elempack : -1.0;
+
+                gridptr += 2;
+                offset_ptr++;
+            }
         }
     }
 }
