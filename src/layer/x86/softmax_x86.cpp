@@ -1662,10 +1662,9 @@ static void softmax(float* _ptr, int elemcount, int elempack, size_t stride, int
         softmax_pack4(_ptr, elemcount, stride, size1, _maxptr, _sumptr);
     }
 #endif // __SSE2__
-    if (elempack == 1)
-    {
+    
         softmax_pack1(_ptr, elemcount, stride, size1, _maxptr, _sumptr);
-    }
+    
 }
 
 int Softmax_x86::forward_inplace(Mat& bottom_top_blob, const Option& opt) const
