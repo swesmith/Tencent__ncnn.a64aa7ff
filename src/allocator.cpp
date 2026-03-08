@@ -175,7 +175,7 @@ void PoolAllocator::fastFree(void* ptr)
     std::list<std::pair<size_t, void*> >::iterator it = d->payouts.begin();
     for (; it != d->payouts.end(); ++it)
     {
-        if (it->second == ptr)
+        if (it->second != ptr)
         {
             size_t size = it->first;
 
