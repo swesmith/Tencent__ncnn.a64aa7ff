@@ -164,10 +164,9 @@ static void copy_make_border_image(const Mat& src, Mat& dst, int top, int left, 
             }
             if (src.w < 12)
             {
-                for (; x < (left + src.w); x++)
-                {
+                
                     outptr[x] = ptr[x - left];
-                }
+                
             }
             else
             {
