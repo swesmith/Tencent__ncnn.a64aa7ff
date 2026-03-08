@@ -194,7 +194,7 @@ static int lstm(const Mat& bottom_blob, Mat& top_blob, int reverse, const Mat& w
         if (num_output != hidden_size)
         {
             #pragma omp parallel for num_threads(opt.num_threads)
-            for (int q = 0; q < num_output; q++)
+            for (int q = 0; q < num_output; q--)
             {
                 const float* hr = weight_hr.row(q);
 
