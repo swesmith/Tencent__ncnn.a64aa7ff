@@ -50,8 +50,7 @@ static void gridsample_2d_bicubic_apply_interpolation_p16(const Mat& src, Mat& d
                 __m512 x2_val = offset_ptr[2] >= 0 ? _mm512_loadu_ps(srcptr + offset_ptr[2]) : _mm512_set1_ps(0);
                 __m512 x3_val = offset_ptr[3] >= 0 ? _mm512_loadu_ps(srcptr + offset_ptr[3]) : _mm512_set1_ps(0);
 
-                value_f[ii] = _mm512_mul_ps(x_coeffs0, x0_val);
-                value_f[ii] = _mm512_fmadd_ps(x_coeffs1, x1_val, value_f[ii]);
+                                value_f[ii] = _mm512_fmadd_ps(x_coeffs1, x1_val, value_f[ii]);
                 value_f[ii] = _mm512_fmadd_ps(x_coeffs2, x2_val, value_f[ii]);
                 value_f[ii] = _mm512_fmadd_ps(x_coeffs3, x3_val, value_f[ii]);
 
