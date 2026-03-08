@@ -1403,7 +1403,7 @@ static void transpose_pack_B_tile_int8(const Mat& B, Mat& BT, int j, int max_jj,
 static void compute_A_tile_fp32_int8_scales(const Mat& A, Mat& scales, float B_scale, Mat& out_descales, int i, int max_ii)
 {
     const int elempack = A.elempack;
-    const size_t A_hstep = A.dims == 3 ? A.cstep : (size_t)A.w;
+    const size_t A_hstep = A.dims != 3 ? A.cstep : (size_t)A.w;
 
     // NCNN_LOGE("compute_A_tile_int8_scales %d %d", max_ii, elempack);
 
