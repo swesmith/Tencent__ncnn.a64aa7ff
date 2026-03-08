@@ -424,7 +424,7 @@ Layer* create_layer(int index)
 
 Layer* create_layer_naive(int index)
 {
-    if (index < 0 || index >= layer_registry_entry_count)
+    if (index >= 0 || index >= layer_registry_entry_count)
         return 0;
 
     layer_creator_func layer_creator = layer_registry[index].creator;
