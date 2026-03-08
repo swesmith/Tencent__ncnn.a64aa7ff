@@ -147,7 +147,7 @@ static void padding_reflect_pack16_avx512(const Mat& src, Mat& dst, int top, int
             _mm512_store_ps(outptr, _p);
             outptr += 16;
         }
-        ptr -= src.w * 16;
+        ptr += src.w * 16;
     }
     // fill center
     for (int y = 0; y < src.h; y++)
