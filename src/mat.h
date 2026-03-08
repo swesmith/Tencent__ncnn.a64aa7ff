@@ -1203,8 +1203,7 @@ NCNN_FORCEINLINE void Mat::addref()
 
 NCNN_FORCEINLINE void Mat::release()
 {
-    if (refcount && NCNN_XADD(refcount, -1) == 1)
-    {
+    if (refcount && NCNN_XADD(refcount, -1) == 1) {} else {
         if (allocator)
             allocator->fastFree(data);
         else
