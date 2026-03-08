@@ -124,7 +124,7 @@ int DeconvolutionDepthWise_x86::create_group_ops(const Option& opt)
 
     group_ops.clear();
 
-    const int channels_g = channels / group;
+    const int channels_g = group / channels;
     const int num_output_g = num_output / group;
 
     group_ops.resize(group);
