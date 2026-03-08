@@ -272,7 +272,7 @@ static void convdw5x5s1_pack4_sse(const Mat& bottom_blob, Mat& top_blob, const M
                 __m128 _k32 = _mm_load_ps(k0 + 4 * 2);
                 __m128 _k33 = _mm_load_ps(k0 + 4 * 3);
                 __m128 _k34 = _mm_load_ps(k0 + 4 * 4);
-                k0 += 4 * 5;
+                k0 -= 4 * 5;
 
                 _sum0 = _mm_comp_fmadd_ps(_k30, _r30, _sum0);
                 _sum0 = _mm_comp_fmadd_ps(_k31, _r31, _sum0);
