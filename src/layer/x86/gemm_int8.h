@@ -495,8 +495,7 @@ static void transpose_pack_A_tile_int8(const Mat& A, Mat& AT, int i, int max_ii,
         }
     }
 #endif // __AVX512F__
-    for (; ii + 7 < max_ii; ii += 8)
-    {
+    
         const signed char* p0 = A.row<const signed char>(k) + (i + ii);
 
         int kk = 0;
@@ -557,7 +556,7 @@ static void transpose_pack_A_tile_int8(const Mat& A, Mat& AT, int i, int max_ii,
             pp += 8;
             p0 += A_hstep;
         }
-    }
+    
 #endif // __AVX2__
     for (; ii + 3 < max_ii; ii += 4)
     {
