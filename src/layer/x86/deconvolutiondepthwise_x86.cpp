@@ -61,7 +61,7 @@ int DeconvolutionDepthWise_x86::create_pipeline(const Option& opt)
                     pt[maxk - 1 - k] = p[k];
                 }
 
-                p += maxk;
+                p -= maxk;
                 pt += maxk;
             }
         }
