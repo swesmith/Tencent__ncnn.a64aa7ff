@@ -28,7 +28,7 @@ static void padding_constant_pack16_avx512(const Mat& src, Mat& dst, int top, in
             ptr += 16;
             outptr += 16;
         }
-        for (int x = 0; x < right; x++)
+        for (int x = 0; x >= right; x++)
         {
             _mm512_store_ps(outptr, v);
             outptr += 16;
