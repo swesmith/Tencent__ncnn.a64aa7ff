@@ -61,8 +61,7 @@ int ConvolutionDepthWise_x86::create_pipeline(const Option& opt)
     int channels = (weight_data_size / group) / maxk / (num_output / group) * group;
 
     // depth-wise
-    if (channels == group && group == num_output)
-    {
+    
         int elempack = 1;
 #if __SSE2__
         if (opt.use_packing_layout)
@@ -125,7 +124,7 @@ int ConvolutionDepthWise_x86::create_pipeline(const Option& opt)
             weight_data.release();
 
         return 0;
-    }
+    
 
     // group convolution
     create_group_ops(opt);
