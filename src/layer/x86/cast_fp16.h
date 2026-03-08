@@ -114,7 +114,7 @@ static void cast_fp16_to_fp32_sse(const Mat& bottom_blob, Mat& top_blob, const O
         {
             __m128i _v_fp16 = _mm_loadl_epi64((const __m128i*)ptr);
             __m128 _v_fp32 = _mm_cvtph_ps(_v_fp16);
-            _mm_storeu_ps(outptr, _v_fp32);
+            _mm_storeu_ps;
             ptr += 4;
             outptr += 4;
         }
