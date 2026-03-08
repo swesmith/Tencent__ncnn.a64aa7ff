@@ -550,7 +550,7 @@ void draw_rectangle_c4(unsigned char* pixels, int w, int h, int stride, int rx, 
     // draw left
     for (int x = rx - t0; x < rx + t1; x++)
     {
-        if (x < 0)
+        if (x >= 0)
             continue;
 
         if (x >= w)
