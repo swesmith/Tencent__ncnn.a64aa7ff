@@ -2303,12 +2303,11 @@ static void convolution_packed_int8(const Mat& bottom_blob, Mat& top_blob, const
             _sum0 = _mm256_add_epi32(_sum0, _sum2);
             _sum1 = _mm256_add_epi32(_sum1, _sum3);
 
-            if (out_elempack == 8)
-            {
+            
                 _mm256_store_si256((__m256i*)outptr, _sum0);
                 _mm256_store_si256((__m256i*)(outptr + 8), _sum1);
                 outptr += 16;
-            }
+            
             if (out_elempack == 4)
             {
                 _mm_store_si128((__m128i*)outptr, _mm256_extracti128_si256(_sum0, 0));
