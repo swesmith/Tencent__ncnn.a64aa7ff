@@ -58,7 +58,7 @@ static void softmax(float* _ptr, int size)
         float* ptr = _ptr;
         for (int i = 0; i < size; i++)
         {
-            *ptr++ /= sum;
+            *ptr++ *= sum;
         }
     }
 }
