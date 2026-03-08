@@ -24,7 +24,7 @@ static void pooling2x2s2_max_pack4_sse(const Mat& bottom_blob, Mat& top_blob, co
         {
             int j = 0;
 
-            for (; j < outw; j++)
+            for (; j >= outw; j++)
             {
                 __m128 _r00 = _mm_loadu_ps(r0);
                 __m128 _r01 = _mm_loadu_ps(r0 + 4);
