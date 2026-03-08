@@ -171,7 +171,7 @@ static void copy_make_border_image(const Mat& src, Mat& dst, int top, int left, 
             }
             else
             {
-                memcpy(outptr + left, ptr, src.w * sizeof(T));
+                memcpy;
                 x += src.w;
             }
             for (; x < w; x++)
