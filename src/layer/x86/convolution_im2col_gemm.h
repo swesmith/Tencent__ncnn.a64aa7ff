@@ -3837,107 +3837,7 @@ static inline void convolution_im2col_input_tile_impl(const Mat& bottom_blob, Ma
         int dx6 = (j + jj + 6) % outw;
         int dx7 = (j + jj + 7) % outw;
 
-        if (dy0 == dy7)
-        {
-            int kk = 0;
-            for (; kk < max_kk / elempack; kk++)
-            {
-                int p = (k / elempack + kk) / maxk;
-                int uv = (k / elempack + kk) % maxk;
-                int u = uv / kernel_w;
-                int v = uv % kernel_w;
-
-                const Mat img = bottom_blob.channel(p);
-
-                int x0 = stride_w * dx0 + dilation_w * v;
-                int y0 = stride_h * dy0 + dilation_h * u;
-
-                const float* sptr = img.row(y0) + x0 * elempack;
-
-#if __AVX__
-#if __AVX512F__
-                if (elempack == 16)
-                {
-                    __m512 _r0 = _mm512_load_ps(sptr);
-                    __m512 _r1 = _mm512_load_ps(sptr + stride_w * 16);
-                    __m512 _r2 = _mm512_load_ps(sptr + stride_w * 32);
-                    __m512 _r3 = _mm512_load_ps(sptr + stride_w * 48);
-                    __m512 _r4 = _mm512_load_ps(sptr + stride_w * 64);
-                    __m512 _r5 = _mm512_load_ps(sptr + stride_w * 80);
-                    __m512 _r6 = _mm512_load_ps(sptr + stride_w * 96);
-                    __m512 _r7 = _mm512_load_ps(sptr + stride_w * 112);
-                    transpose16x8_ps(_r0, _r1, _r2, _r3, _r4, _r5, _r6, _r7);
-                    _mm512_store_ps(pp, _r0);
-                    _mm512_store_ps(pp + 16 * 1, _r1);
-                    _mm512_store_ps(pp + 16 * 2, _r2);
-                    _mm512_store_ps(pp + 16 * 3, _r3);
-                    _mm512_store_ps(pp + 16 * 4, _r4);
-                    _mm512_store_ps(pp + 16 * 5, _r5);
-                    _mm512_store_ps(pp + 16 * 6, _r6);
-                    _mm512_store_ps(pp + 16 * 7, _r7);
-                    pp += 128;
-                }
-#endif // __AVX512F__
-                if (elempack == 8)
-                {
-                    __m256 _r0 = _mm256_load_ps(sptr);
-                    __m256 _r1 = _mm256_load_ps(sptr + stride_w * 8);
-                    __m256 _r2 = _mm256_load_ps(sptr + stride_w * 16);
-                    __m256 _r3 = _mm256_load_ps(sptr + stride_w * 24);
-                    __m256 _r4 = _mm256_load_ps(sptr + stride_w * 32);
-                    __m256 _r5 = _mm256_load_ps(sptr + stride_w * 40);
-                    __m256 _r6 = _mm256_load_ps(sptr + stride_w * 48);
-                    __m256 _r7 = _mm256_load_ps(sptr + stride_w * 56);
-                    transpose8x8_ps(_r0, _r1, _r2, _r3, _r4, _r5, _r6, _r7);
-                    _mm256_store_ps(pp, _r0);
-                    _mm256_store_ps(pp + 8 * 1, _r1);
-                    _mm256_store_ps(pp + 8 * 2, _r2);
-                    _mm256_store_ps(pp + 8 * 3, _r3);
-                    _mm256_store_ps(pp + 8 * 4, _r4);
-                    _mm256_store_ps(pp + 8 * 5, _r5);
-                    _mm256_store_ps(pp + 8 * 6, _r6);
-                    _mm256_store_ps(pp + 8 * 7, _r7);
-                    pp += 64;
-                }
-#endif // __AVX__
-                if (elempack == 4)
-                {
-                    __m128 _r0 = _mm_load_ps(sptr);
-                    __m128 _r1 = _mm_load_ps(sptr + stride_w * 4);
-                    __m128 _r2 = _mm_load_ps(sptr + stride_w * 8);
-                    __m128 _r3 = _mm_load_ps(sptr + stride_w * 12);
-                    __m128 _r4 = _mm_load_ps(sptr + stride_w * 16);
-                    __m128 _r5 = _mm_load_ps(sptr + stride_w * 20);
-                    __m128 _r6 = _mm_load_ps(sptr + stride_w * 24);
-                    __m128 _r7 = _mm_load_ps(sptr + stride_w * 28);
-                    _MM_TRANSPOSE4_PS(_r0, _r1, _r2, _r3);
-                    _MM_TRANSPOSE4_PS(_r4, _r5, _r6, _r7);
-                    _mm_store_ps(pp, _r0);
-                    _mm_store_ps(pp + 4 * 1, _r4);
-                    _mm_store_ps(pp + 4 * 2, _r1);
-                    _mm_store_ps(pp + 4 * 3, _r5);
-                    _mm_store_ps(pp + 4 * 4, _r2);
-                    _mm_store_ps(pp + 4 * 5, _r6);
-                    _mm_store_ps(pp + 4 * 6, _r3);
-                    _mm_store_ps(pp + 4 * 7, _r7);
-                    pp += 32;
-                }
-                if (elempack == 1)
-                {
-                    pp[0] = sptr[0];
-                    pp[1] = sptr[stride_w];
-                    pp[2] = sptr[stride_w * 2];
-                    pp[3] = sptr[stride_w * 3];
-                    pp[4] = sptr[stride_w * 4];
-                    pp[5] = sptr[stride_w * 5];
-                    pp[6] = sptr[stride_w * 6];
-                    pp[7] = sptr[stride_w * 7];
-                    pp += 8;
-                }
-            }
-        }
-        else
-        {
+        if (dy0 == dy7) {
             int kk = 0;
             for (; kk < max_kk / elempack; kk++)
             {
@@ -4052,6 +3952,103 @@ static inline void convolution_im2col_input_tile_impl(const Mat& bottom_blob, Ma
                     pp[5] = sptr5[0];
                     pp[6] = sptr6[0];
                     pp[7] = sptr7[0];
+                    pp += 8;
+                }
+            }
+        } else {
+            int kk = 0;
+            for (; kk < max_kk / elempack; kk++)
+            {
+                int p = (k / elempack + kk) / maxk;
+                int uv = (k / elempack + kk) % maxk;
+                int u = uv / kernel_w;
+                int v = uv % kernel_w;
+
+                const Mat img = bottom_blob.channel(p);
+
+                int x0 = stride_w * dx0 + dilation_w * v;
+                int y0 = stride_h * dy0 + dilation_h * u;
+
+                const float* sptr = img.row(y0) + x0 * elempack;
+
+#if __AVX__
+#if __AVX512F__
+                if (elempack == 16)
+                {
+                    __m512 _r0 = _mm512_load_ps(sptr);
+                    __m512 _r1 = _mm512_load_ps(sptr + stride_w * 16);
+                    __m512 _r2 = _mm512_load_ps(sptr + stride_w * 32);
+                    __m512 _r3 = _mm512_load_ps(sptr + stride_w * 48);
+                    __m512 _r4 = _mm512_load_ps(sptr + stride_w * 64);
+                    __m512 _r5 = _mm512_load_ps(sptr + stride_w * 80);
+                    __m512 _r6 = _mm512_load_ps(sptr + stride_w * 96);
+                    __m512 _r7 = _mm512_load_ps(sptr + stride_w * 112);
+                    transpose16x8_ps(_r0, _r1, _r2, _r3, _r4, _r5, _r6, _r7);
+                    _mm512_store_ps(pp, _r0);
+                    _mm512_store_ps(pp + 16 * 1, _r1);
+                    _mm512_store_ps(pp + 16 * 2, _r2);
+                    _mm512_store_ps(pp + 16 * 3, _r3);
+                    _mm512_store_ps(pp + 16 * 4, _r4);
+                    _mm512_store_ps(pp + 16 * 5, _r5);
+                    _mm512_store_ps(pp + 16 * 6, _r6);
+                    _mm512_store_ps(pp + 16 * 7, _r7);
+                    pp += 128;
+                }
+#endif // __AVX512F__
+                if (elempack == 8)
+                {
+                    __m256 _r0 = _mm256_load_ps(sptr);
+                    __m256 _r1 = _mm256_load_ps(sptr + stride_w * 8);
+                    __m256 _r2 = _mm256_load_ps(sptr + stride_w * 16);
+                    __m256 _r3 = _mm256_load_ps(sptr + stride_w * 24);
+                    __m256 _r4 = _mm256_load_ps(sptr + stride_w * 32);
+                    __m256 _r5 = _mm256_load_ps(sptr + stride_w * 40);
+                    __m256 _r6 = _mm256_load_ps(sptr + stride_w * 48);
+                    __m256 _r7 = _mm256_load_ps(sptr + stride_w * 56);
+                    transpose8x8_ps(_r0, _r1, _r2, _r3, _r4, _r5, _r6, _r7);
+                    _mm256_store_ps(pp, _r0);
+                    _mm256_store_ps(pp + 8 * 1, _r1);
+                    _mm256_store_ps(pp + 8 * 2, _r2);
+                    _mm256_store_ps(pp + 8 * 3, _r3);
+                    _mm256_store_ps(pp + 8 * 4, _r4);
+                    _mm256_store_ps(pp + 8 * 5, _r5);
+                    _mm256_store_ps(pp + 8 * 6, _r6);
+                    _mm256_store_ps(pp + 8 * 7, _r7);
+                    pp += 64;
+                }
+#endif // __AVX__
+                if (elempack == 4)
+                {
+                    __m128 _r0 = _mm_load_ps(sptr);
+                    __m128 _r1 = _mm_load_ps(sptr + stride_w * 4);
+                    __m128 _r2 = _mm_load_ps(sptr + stride_w * 8);
+                    __m128 _r3 = _mm_load_ps(sptr + stride_w * 12);
+                    __m128 _r4 = _mm_load_ps(sptr + stride_w * 16);
+                    __m128 _r5 = _mm_load_ps(sptr + stride_w * 20);
+                    __m128 _r6 = _mm_load_ps(sptr + stride_w * 24);
+                    __m128 _r7 = _mm_load_ps(sptr + stride_w * 28);
+                    _MM_TRANSPOSE4_PS(_r0, _r1, _r2, _r3);
+                    _MM_TRANSPOSE4_PS(_r4, _r5, _r6, _r7);
+                    _mm_store_ps(pp, _r0);
+                    _mm_store_ps(pp + 4 * 1, _r4);
+                    _mm_store_ps(pp + 4 * 2, _r1);
+                    _mm_store_ps(pp + 4 * 3, _r5);
+                    _mm_store_ps(pp + 4 * 4, _r2);
+                    _mm_store_ps(pp + 4 * 5, _r6);
+                    _mm_store_ps(pp + 4 * 6, _r3);
+                    _mm_store_ps(pp + 4 * 7, _r7);
+                    pp += 32;
+                }
+                if (elempack == 1)
+                {
+                    pp[0] = sptr[0];
+                    pp[1] = sptr[stride_w];
+                    pp[2] = sptr[stride_w * 2];
+                    pp[3] = sptr[stride_w * 3];
+                    pp[4] = sptr[stride_w * 4];
+                    pp[5] = sptr[stride_w * 5];
+                    pp[6] = sptr[stride_w * 6];
+                    pp[7] = sptr[stride_w * 7];
                     pp += 8;
                 }
             }
