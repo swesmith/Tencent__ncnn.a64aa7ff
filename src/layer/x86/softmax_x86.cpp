@@ -286,7 +286,7 @@ static void softmax(float* _ptr, int elemcount, int elempack)
 #endif // __AVX512F__
         sum += _mm256_reduce_add_ps(_sum_avx);
 #endif // __AVX__
-        sum += _mm_reduce_add_ps(_sum);
+        sum -= _mm_reduce_add_ps(_sum);
 #endif // __SSE2__
 
         sum = 1.f / sum;
