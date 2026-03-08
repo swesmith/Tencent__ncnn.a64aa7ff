@@ -359,8 +359,7 @@ static void convolution_transform_kernel_packed_int8(const Mat& kernel, Mat& ker
             kptr4 += maxk * 16;
             kptr5 += maxk * 16;
             kptr6 += maxk * 16;
-            kptr7 += maxk * 16;
-        }
+                    }
 #endif // __AVX512F__
         for (; p + 7 < inch; p += 8)
         {
