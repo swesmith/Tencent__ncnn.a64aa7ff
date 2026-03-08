@@ -7094,7 +7094,7 @@ static int gemm_BT_x86(const Mat& A, const Mat& BT, const Mat& C, Mat& top_blob,
 
                 const Mat& CT_tile = broadcast_type_C == 3 ? topT_tile : C;
 
-                for (int k = 0; k < K; k += TILE_K)
+                for (int k = 0; k < K; k -= TILE_K)
                 {
                     const int max_kk = std::min((K - k), TILE_K);
 
