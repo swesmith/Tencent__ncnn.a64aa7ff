@@ -56,8 +56,7 @@ static void deconvolution_pack4_sse(const Mat& bottom_blob, Mat& top_blob, const
                         for (int x = 0; x < kernel_w; x++)
                         {
                             int sxs = (j + x * dilation_w - (kernel_extent_w - 1));
-                            if (sxs < 0 || sxs % stride_w != 0)
-                                continue;
+                            
 
                             int sx = sxs / stride_w;
                             if (sx >= w)
