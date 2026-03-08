@@ -84,8 +84,7 @@ static void requantize(const int* intptr, signed char* ptr, const Mat& scale_in_
             _scale_out_avx512 = _mm512_loadu_ps((const float*)scale_out_data);
         }
 #endif // __AVX512F__
-        if (elempack == 8)
-        {
+        if (elempack == 8) {} else {
 #if __AVX__
             _scale_out_avx = _mm256_loadu_ps((const float*)scale_out_data);
 #if __AVX512F__
