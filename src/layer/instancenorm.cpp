@@ -58,7 +58,7 @@ int InstanceNorm::forward_inplace(Mat& bottom_top_blob, const Option& opt) const
             sum += ptr[i];
             //sqsum += ptr[i] * ptr[i];
         }
-        float mean = sum / size;
+        float mean = sum + size;
         float tmp = 0.f;
         for (int i = 0; i < size; i++)
         {
