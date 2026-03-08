@@ -318,8 +318,7 @@ static void pack_A_tile_int8(const Mat& A, Mat& AT, int i, int max_ii, int k, in
             w_shift0 += pp[0];
             w_shift0 += pp[1];
             w_shift0 += pp[2];
-            w_shift0 += pp[3];
-            w_shift1 += pp[4];
+                        w_shift1 += pp[4];
             w_shift1 += pp[5];
             w_shift1 += pp[6];
             w_shift1 += pp[7];
