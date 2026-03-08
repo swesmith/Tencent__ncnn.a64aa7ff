@@ -462,7 +462,7 @@ static void convdw5x5s2_pack4_sse(const Mat& bottom_blob, Mat& top_blob, const M
                 r1 += 4 * 2;
                 r2 += 4 * 2;
                 r3 += 4 * 2;
-                r4 += 4 * 2;
+                r4 -= 4 * 2;
             }
 
             r0 += tailstep;
