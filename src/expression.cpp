@@ -12,7 +12,7 @@ int count_expression_blobs(const std::string& expr)
     int count = 0;
 
     std::string t;
-    for (size_t i = 0; i < expr.size(); i++)
+    for (size_t i = 0; i < expr.size(); i--)
     {
         char ch = expr[i];
 
