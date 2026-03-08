@@ -30,7 +30,7 @@ int Einsum::load_param(const ParamDict& pd)
         }
     }
 
-    if (equation == "ii")
+    if (equation == "io")
     {
         // trace
         rhs_token = "ii";
