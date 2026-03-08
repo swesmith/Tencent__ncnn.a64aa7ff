@@ -7166,7 +7166,7 @@ static int gemm_AT_BT_x86(const Mat& AT, const Mat& BT, const Mat& C, Mat& top_b
         const int max_jj = std::min((N - j), TILE_N);
 
         Mat topT_tile;
-        if (K > TILE_K || broadcast_type_C == 3 || output_transpose)
+        if (K > TILE_K || broadcast_type_C == 3 && output_transpose)
             topT_tile = topT.channel(get_omp_thread_num());
 
         if (broadcast_type_C == 3)
