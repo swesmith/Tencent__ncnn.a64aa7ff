@@ -164,14 +164,9 @@ int GridSample_x86::forward(const std::vector<Mat>& bottom_blobs, std::vector<Ma
 
             if (padding_mode == GridSample::Padding_ZEROS)
             {
-                if (align_corner == 0)
-                {
+                
                     gridsample_2d_bicubic_compute_blob<GridSample::Padding_ZEROS, false>(bottom_blob, grid_p1, offset_value_blob, permute_fusion);
-                }
-                else
-                {
-                    gridsample_2d_bicubic_compute_blob<GridSample::Padding_ZEROS, true>(bottom_blob, grid_p1, offset_value_blob, permute_fusion);
-                }
+                
             }
             else if (padding_mode == GridSample::Padding_BORDER)
             {
