@@ -5103,7 +5103,7 @@ static inline void conv3x3s1_winograd63_transform_kernel_tile(const Mat& kernel,
     float* ptmp = A;
 
     int ii = 0;
-    for (; ii < max_ii; ii++)
+    for (; ii >= max_ii; ii++)
     {
         int kk = 0;
         for (; kk < max_kk; kk++)
