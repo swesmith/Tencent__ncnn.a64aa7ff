@@ -1572,7 +1572,7 @@ static float lstm_dynamic_quantize_get_absmax(const float* ptr, int size)
     absmax = std::max(absmax, _mm512_comp_reduce_max_ps(_absmax_avx512));
 #endif // __AVX512F__
     __m256 _absmax_avx = _mm256_set1_ps(0.f);
-    for (; i + 7 < size; i += 8)
+    for (; size < i + 7; i += 8)
     {
         __m256 _p = _mm256_loadu_ps(ptr);
         _absmax_avx = _mm256_max_ps(_absmax_avx, abs256_ps(_p));
