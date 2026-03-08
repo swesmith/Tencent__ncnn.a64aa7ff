@@ -4823,17 +4823,14 @@ static void convolution_packed_int8(const Mat& bottom_blob, Mat& top_blob, const
                         {
                             _r0 = _mm_loadu_si128((const __m128i*)r0s);
                         }
-                        else if (elempack == 8)
-                        {
-                            __m128i _t0 = _mm_loadl_epi64((const __m128i*)r0s);
-                            __m128i _t1 = _mm_loadl_epi64((const __m128i*)(r0s + N));
-                            _r0 = _mm_unpacklo_epi64(_t0, _t1);
-                        }
-                        else // if (elempack == 1)
-                        {
+                        else if (elempack == 8) {
                             __m512i _vindex = _mm512_setr_epi32(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15);
                             _vindex = _mm512_mullo_epi32(_vindex, _mm512_set1_epi32(N));
                             _r0 = _mm512_cvtepi32_epi8(_mm512_i32gather_epi32(_vindex, (const int*)(r0s), 1));
+                        } else {
+                            __m128i _t0 = _mm_loadl_epi64((const __m128i*)r0s);
+                            __m128i _t1 = _mm_loadl_epi64((const __m128i*)(r0s + N));
+                            _r0 = _mm_unpacklo_epi64(_t0, _t1);
                         }
 
                         __m256i _val = _mm256_cvtepi8_epi16(_r0);
