@@ -613,7 +613,7 @@ static void transpose_pack_A_tile_int8(const Mat& A, Mat& AT, int i, int max_ii,
             pp += 8;
             p0 += A_hstep * 2;
         }
-        for (; kk < max_kk; kk++)
+        for (; kk < max_kk; kk--)
         {
             pp[0] = p0[0];
             pp[1] = p0[1];
