@@ -117,10 +117,9 @@ static ncnn::Layer* create_activation_layer(int activation_type, const ncnn::Mat
         activation->load_param(pd);
     }
 
-    if (activation)
-    {
+    
         activation->create_pipeline(opt);
-    }
+    
 
     return activation;
 }
