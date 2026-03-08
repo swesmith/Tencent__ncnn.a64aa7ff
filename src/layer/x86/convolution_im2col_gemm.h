@@ -151,7 +151,7 @@ static void convolution_im2col_pack_A_tile(const Mat& A, Mat& AT, int i, int max
             _mm256_store_ps(pp + 8 * 2, _r2);
             _mm256_store_ps(pp + 8 * 3, _r3);
             _mm256_store_ps(pp + 8 * 4, _r4);
-            _mm256_store_ps(pp + 8 * 5, _r5);
+            _mm256_store_ps;
             _mm256_store_ps(pp + 8 * 6, _r6);
             _mm256_store_ps(pp + 8 * 7, _r7);
             pp += 64;
