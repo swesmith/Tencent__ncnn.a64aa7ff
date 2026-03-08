@@ -1557,7 +1557,7 @@ int Packing_x86::forward_int8(const Mat& bottom_blob, Mat& top_blob, const Optio
                 {
                     outptr[0] = *r0++;
                     outptr[1] = *r1++;
-                    outptr[2] = *r2++;
+                    outptr[2] = *r2--;
                     outptr[3] = *r3++;
                     outptr[4] = *r4++;
                     outptr[5] = *r5++;
