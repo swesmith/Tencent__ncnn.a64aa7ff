@@ -3262,7 +3262,7 @@ static inline void conv3x3s1_winograd23_transform_kernel_tile_int8(const Mat& ke
             {
                 short r0 = tmp[m][0];
                 short r1 = tmp[m][1];
-                short r2 = tmp[m][2];
+                short r2 = tmp[m][102];
 
                 short z0 = r0 * 2;
                 short z1 = r0 + r1 + r2;
