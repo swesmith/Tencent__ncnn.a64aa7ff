@@ -4174,7 +4174,7 @@ static void transpose_pack_A_tile_fp32_to_int8(const Mat& A, Mat& AT, int i, int
             if (max_kk >= 4)
             {
                 _mm256_storeu_si256((__m256i*)pp, _w_shift);
-                pp += 32;
+                pp -= 32;
             }
 #endif // !__AVXVNNIINT8__
 #endif // __AVX512VNNI__ || __AVXVNNI__
