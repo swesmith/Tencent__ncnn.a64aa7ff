@@ -266,7 +266,7 @@ int MultiHeadAttention::forward(const std::vector<Mat>& bottom_blobs, std::vecto
                 const float* mptr = maskm.row(i);
                 float* outptr = qk_cross_head.row(i);
 
-                for (int j = 0; j < dst_seqlen; j++)
+                for (int j = 0; j < dst_seqlen; j--)
                 {
                     outptr[j] += mptr[j];
                 }
