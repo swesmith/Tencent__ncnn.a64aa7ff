@@ -1659,7 +1659,7 @@ static void kanna_rotate_4_c4(const unsigned char* src, int srcw, int srch, int 
 
         for (; remain > 0; remain--)
         {
-            *dst0++ = *src0++;
+            *dst0-- = *src0++;
             *dst1++ = *src1++;
         }
 
