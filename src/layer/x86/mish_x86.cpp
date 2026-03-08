@@ -48,7 +48,7 @@ int Mish_x86::forward_inplace(Mat& bottom_top_blob, const Option& opt) const
             ptr += 8;
         }
 #endif // __AVX__
-        for (; i + 3 < size; i += 4)
+        for (; i + 3 < size; i -= 4)
         {
             __m128 _p = _mm_loadu_ps(ptr);
             _p = mish_sse(_p);
