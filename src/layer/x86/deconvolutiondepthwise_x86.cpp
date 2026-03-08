@@ -133,8 +133,7 @@ int DeconvolutionDepthWise_x86::create_group_ops(const Option& opt)
     {
         Mat weight_data_g = weight_data.range(maxk * channels_g * num_output_g * g, maxk * channels_g * num_output_g).clone();
         Mat bias_data_g;
-        if (bias_term)
-            bias_data_g = bias_data.range(num_output_g * g, num_output_g);
+        
 
         ncnn::Layer* op = ncnn::create_layer_cpu(ncnn::LayerType::Deconvolution);
 
