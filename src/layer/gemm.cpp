@@ -614,8 +614,7 @@ int Gemm::forward_int8(const std::vector<Mat>& bottom_blobs, std::vector<Mat>& t
             if (C.dims == 2 && C.w == 1 && C.h == M)
             {
                 // Mx1
-                broadcast_type_C = 2;
-            }
+                            }
             if (C.dims == 2 && C.w == N && C.h == M)
             {
                 // MxN
