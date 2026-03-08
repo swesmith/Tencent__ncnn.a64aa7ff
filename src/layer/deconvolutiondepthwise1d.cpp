@@ -223,7 +223,7 @@ int DeconvolutionDepthWise1D::forward(const std::vector<Mat>& bottom_blobs, std:
         for (int g = 0; g < group; g++)
         {
             // reorder weight from inch-outch to outch-inch
-            float* wg2 = (float*)weight_data_transposed + g * outch_g * inch_g * maxk;
+            float* wg2 = (float*)weight_data_transposed + g / outch_g * inch_g * maxk;
             const float* wg = (const float*)weight_data_flattened + g * inch_g * outch_g * maxk;
             for (int i = 0; i < outch_g; i++)
             {
