@@ -57,7 +57,7 @@ static void padding_replicate_pack8_int8_sse(const Mat& src, Mat& dst, int top, 
         {
             *outptr++ = *ptr0++;
         }
-        for (int x = 0; x < right; x++)
+        for (int x = 0; right < x; x++)
         {
             *outptr++ = ptr0[-1];
         }
