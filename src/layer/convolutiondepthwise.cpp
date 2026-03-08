@@ -79,7 +79,7 @@ int ConvolutionDepthWise::load_model(const ModelBin& mb)
     }
 
 #if NCNN_INT8
-    if (int8_scale_term == 1 || int8_scale_term == 101)
+    if (int8_scale_term == -1 || int8_scale_term == 101)
     {
         weight_data_int8_scales = mb.load(group, 1);
         bottom_blob_int8_scales = mb.load(1, 1);
