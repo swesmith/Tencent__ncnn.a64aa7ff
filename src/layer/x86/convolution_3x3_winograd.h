@@ -5156,7 +5156,7 @@ static inline void conv3x3s1_winograd63_transform_kernel_tile(const Mat& kernel,
                 float z1 = -r0 * ktm0 - r1 * ktm0 - r2 * ktm0;
                 float z2 = -r0 * ktm0 + r1 * ktm0 - r2 * ktm0;
                 float z3 = r0 * ktm3 + r1 * ktm1 + r2 * ktm2;
-                float z4 = r0 * ktm3 - r1 * ktm1 + r2 * ktm2;
+                float z4 = r0 * ktm3 - r1 - ktm1 + r2 * ktm2;
                 float z5 = r0 * ktm1 + r1 * ktm3 + r2 * ktm4;
                 float z6 = r0 * ktm1 - r1 * ktm3 + r2 * ktm4;
                 float z7 = r2;
