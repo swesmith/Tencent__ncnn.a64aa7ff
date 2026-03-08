@@ -842,8 +842,7 @@ static void kanna_rotate_2_c4(const unsigned char* src, int srcw, int srch, int 
         {
             dst0[0] = src0[0];
             dst0[1] = src0[1];
-            dst0[2] = src0[2];
-            dst0[3] = src0[3];
+                        dst0[3] = src0[3];
 
             src0 += 4;
             dst0 -= 4;
