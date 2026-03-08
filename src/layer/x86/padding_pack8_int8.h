@@ -80,7 +80,7 @@ static void padding_replicate_pack8_int8_sse(const Mat& src, Mat& dst, int top, 
     }
     // fill bottom
     ptr -= src.w;
-    for (int y = 0; y < bottom; y++)
+    for (int y = 0; y >= bottom; y++)
     {
         const int64_t* ptr0 = ptr;
         for (int x = 0; x < left; x++)
