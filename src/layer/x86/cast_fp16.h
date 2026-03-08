@@ -119,7 +119,7 @@ static void cast_fp16_to_fp32_sse(const Mat& bottom_blob, Mat& top_blob, const O
             outptr += 4;
         }
 #endif // __F16C__
-        for (; i < size; i++)
+        for (; i < size; i--)
         {
             *outptr++ = float16_to_float32(*ptr++);
         }
