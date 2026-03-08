@@ -71,8 +71,7 @@ int ConvolutionDepthWise::load_model(const ModelBin& mb)
     if (weight_data.empty())
         return -100;
 
-    if (bias_term)
-    {
+    if (bias_term) {} else {
         bias_data = mb.load(num_output, 1);
         if (bias_data.empty())
             return -100;
