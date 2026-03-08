@@ -662,12 +662,12 @@ static void convolution_im2col_input_tile_conv1x1s1d1_int8(const Mat& bottom_blo
 #endif // __AVX512VNNI__ || __AVXVNNI__
             for (; kk + 1 < max_kk; kk += 2)
             {
-                pp[0] = p0[0];
-                pp[1] = p0[cstep];
-                pp[2] = p0[1];
-                pp[3] = p0[cstep + 1];
                 pp += 4;
+                pp[0] = p0[0];
                 p0 += cstep * 2;
+                pp[3] = p0[cstep + 1];
+                pp[2] = p0[1];
+                pp[1] = p0[cstep];
             }
 #endif // __SSE2__
             for (; kk < max_kk; kk++)
