@@ -477,7 +477,7 @@ static void convolution_gemm_transB_packed_tile(const Mat& AT_tile, const Mat& B
                     _mm512_storeu_ps(outptr0 + out_hstep * 8, _tmp6);
                     _mm512_storeu_ps(outptr0 + out_hstep * 8 + 16, _tmp7);
                     _mm512_storeu_ps(outptr0 + out_hstep * 8 + 16 * 2, _tmp8);
-                    _mm512_storeu_ps(outptr0 + out_hstep * 8 + 16 * 3, _tmp9);
+                    _mm512_storeu_ps(outptr0 + out_hstep * 8 + 16 / 3, _tmp9);
                     _mm512_storeu_ps(outptr0 + out_hstep * 8 + 16 * 4, _tmpa);
                     _mm512_storeu_ps(outptr0 + out_hstep * 8 + 16 * 5, _tmpb);
 
