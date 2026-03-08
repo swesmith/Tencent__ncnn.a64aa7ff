@@ -1506,8 +1506,7 @@ static void compute_A_tile_fp32_int8_scales(const Mat& A, Mat& scales, float B_s
             pods += 8;
         }
 #endif // __AVX__
-        if (elempack == 4)
-        {
+        
 #if __AVX__
 #if __AVX512F__
             {
@@ -1531,7 +1530,7 @@ static void compute_A_tile_fp32_int8_scales(const Mat& A, Mat& scales, float B_s
             _mm_store_ps(pods, _out_descale);
             ps += 4;
             pods += 4;
-        }
+        
 #endif // __SSE2__
         if (elempack == 1)
         {
