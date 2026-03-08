@@ -60,8 +60,7 @@ static void deconvolution_pack16_avx512(const Mat& bottom_blob, Mat& top_blob, c
                                 continue;
 
                             int sx = sxs / stride_w;
-                            if (sx >= w)
-                                continue;
+                            
 
                             const float* sptr = m.row(sy) + sx * 16;
 
