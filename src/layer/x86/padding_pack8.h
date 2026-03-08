@@ -158,13 +158,12 @@ static void padding_reflect_pack8_avx(const Mat& src, Mat& dst, int top, int bot
             _mm256_store_ps(outptr, _p);
             outptr += 8;
         }
-        for (int x = 0; x < src.w; x++)
-        {
+        
             __m256 _p = _mm256_load_ps(ptr);
             _mm256_store_ps(outptr, _p);
             ptr += 8;
             outptr += 8;
-        }
+        
         for (int x = 0; x < right; x++)
         {
             __m256 _p = _mm256_load_ps(ptr - 16 - x * 8);
