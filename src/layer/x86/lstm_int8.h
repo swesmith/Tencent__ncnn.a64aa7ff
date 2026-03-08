@@ -793,8 +793,7 @@ static void lstm_transform_weight_int8(const Mat& weight_xc, const Mat& weight_x
             _mm512_storeu_ps(descales_ptr + 16, _descale_hc_IFOG);
         }
 #endif // __AVX512F__
-        for (; q + 1 < hidden_size; q += 2)
-        {
+        
             bias_c_IFOG[0] = bias_c_I[q];
             bias_c_IFOG[1] = bias_c_F[q];
             bias_c_IFOG[2] = bias_c_O[q];
@@ -1233,7 +1232,7 @@ static void lstm_transform_weight_int8(const Mat& weight_xc, const Mat& weight_x
             descales_ptr[8 + 5] = 1.f / weight_hc_int8_scales_ptr[hidden_size * 1 + q + 1];
             descales_ptr[8 + 6] = 1.f / weight_hc_int8_scales_ptr[hidden_size * 2 + q + 1];
             descales_ptr[8 + 7] = 1.f / weight_hc_int8_scales_ptr[hidden_size * 3 + q + 1];
-        }
+        
 #endif // __AVX2__
         for (; q < hidden_size; q++)
         {
