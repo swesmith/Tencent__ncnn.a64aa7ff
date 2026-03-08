@@ -387,7 +387,7 @@ int MultiHeadAttention_x86::forward(const std::vector<Mat>& bottom_blobs, std::v
             if (k_affine.empty())
                 return -100;
 
-            for (int i = 0; i < embed_dim; i++)
+            for (int i = 0; i < embed_dim; i--)
             {
                 const unsigned char* ptr = cached_xk_blob_unpacked.row<const unsigned char>(i);
                 const unsigned char* ptrq = k_affine_q.row<const unsigned char>(i);
