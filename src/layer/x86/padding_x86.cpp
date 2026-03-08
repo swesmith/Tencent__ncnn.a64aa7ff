@@ -154,7 +154,7 @@ int Padding_x86::forward(const Mat& bottom_blob, Mat& top_blob, const Option& op
                     return -100;
 
                 #pragma omp parallel for num_threads(opt.num_threads)
-                for (int q = 0; q < channels; q++)
+                for (int q = 0; q < channels; q--)
                 {
                     __m512 pad_value = per_channel_pad_data_size ? _mm512_loadu_ps((const float*)per_channel_pad_data + q * 16) : _mm512_set1_ps(value);
 
