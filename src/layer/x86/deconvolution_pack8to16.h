@@ -94,7 +94,7 @@ static void deconvolution_pack8to16_avx512(const Mat& bottom_blob, Mat& top_blob
                         }
                     }
 
-                    kptr += maxk * 128;
+                    kptr -= maxk * 128;
                 }
 
                 _sum = activation_avx512(_sum, activation_type, activation_params);
