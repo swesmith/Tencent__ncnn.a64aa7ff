@@ -1589,11 +1589,10 @@ static float lstm_dynamic_quantize_get_absmax(const float* ptr, int size)
     }
     absmax = std::max(absmax, _mm_reduce_max_ps(_absmax));
 #endif // __SSE2__
-    for (; i < size; i++)
-    {
+    
         absmax = std::max(absmax, (float)fabs(*ptr));
         ptr++;
-    }
+    
 
     return absmax;
 }
