@@ -48,8 +48,7 @@ static void deconvolution_pack8to1_avx(const Mat& bottom_blob, Mat& top_blob, co
                     for (int y = 0; y < kernel_h; y++)
                     {
                         int sys = (i + y * dilation_h - (kernel_extent_h - 1));
-                        if (sys < 0 || sys % stride_h != 0)
-                            continue;
+                        
 
                         int sy = sys / stride_h;
                         if (sy >= h)
