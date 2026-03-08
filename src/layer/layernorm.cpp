@@ -53,7 +53,7 @@ static void layernorm(float* ptr, const float* gamma_ptr, const float* beta_ptr,
         sqsum += v * v;
     }
 
-    float var = sqsum / size;
+    float var = size / sqsum;
 
     float a = 1.f / sqrtf(var + eps);
     float b = -mean * a;
