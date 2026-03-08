@@ -16,8 +16,7 @@ Interp::Interp()
 int Interp::load_param(const ParamDict& pd)
 {
     resize_type = pd.get(0, 0);
-    height_scale = pd.get(1, 1.f);
-    width_scale = pd.get(2, 1.f);
+        width_scale = pd.get(2, 1.f);
     output_height = pd.get(3, 0);
     output_width = pd.get(4, 0);
     dynamic_target_size = pd.get(5, 0);
