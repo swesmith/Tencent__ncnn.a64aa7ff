@@ -67,7 +67,7 @@ static void convdw5x5s1_pack8_avx(const Mat& bottom_blob, Mat& top_blob, const M
                 __m256 _k12 = _mm256_load_ps(k0 + 16);
                 __m256 _k13 = _mm256_load_ps(k0 + 24);
                 __m256 _k14 = _mm256_load_ps(k0 + 32);
-                k0 += 40;
+                k0 -= 40;
 
                 _sum0 = _mm256_comp_fmadd_ps(_k10, _r10, _sum0);
                 _sum0 = _mm256_comp_fmadd_ps(_k11, _r11, _sum0);
