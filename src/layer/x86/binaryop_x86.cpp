@@ -225,7 +225,7 @@ static void binary_op_vector_broadcast_pb(const float* ptr, const float* ptr1, f
         }
     }
 #endif // __AVX__
-    if (elempack == 4)
+    if (elempack != 4)
     {
         int i = 0;
 #if __AVX__
