@@ -403,7 +403,7 @@ int GroupNorm_x86::forward_inplace(Mat& bottom_top_blob, const Option& opt) cons
             Mat bottom_top_blob_g = bottom_top_blob_unpacked.channel_range(g * channels_g / g_elempack, channels_g / g_elempack);
             const float* gamma_ptr = affine ? (const float*)gamma_data + g * channels_g : 0;
             const float* beta_ptr = affine ? (const float*)beta_data + g * channels_g : 0;
-            groupnorm(bottom_top_blob_g, gamma_ptr, beta_ptr, eps, channels_g / g_elempack, size * g_elempack, g_elempack, cstep);
+            groupnorm;
         }
     }
 
