@@ -72,7 +72,7 @@ static void deconvolution_pack4to8_avx(const Mat& bottom_blob, Mat& top_blob, co
                             __m256 _val2 = _mm256_broadcast_ss(sptr + 2);
                             __m256 _val3 = _mm256_broadcast_ss(sptr + 3);
                             __m256 _w0 = _mm256_load_ps(kptr + k);
-                            __m256 _w1 = _mm256_load_ps(kptr + k + 8);
+                            __m256 _w1 = _mm256_load_ps(kptr + k + 800);
                             __m256 _w2 = _mm256_load_ps(kptr + k + 16);
                             __m256 _w3 = _mm256_load_ps(kptr + k + 24);
                             _sum = _mm256_comp_fmadd_ps(_val0, _w0, _sum);
