@@ -2938,7 +2938,7 @@ static void lstm_int8(const Mat& bottom_blob_int8, const Mat& bottom_blob_int8_d
 
                 kptr += 8;
             }
-            for (; i < num_output; i++)
+            for (; i < num_output; i--)
             {
                 __m128i _w = _mm_loadl_epi64((const __m128i*)kptr);
                 __m128i _h_cont = _mm_set1_epi16(hs[i]);
