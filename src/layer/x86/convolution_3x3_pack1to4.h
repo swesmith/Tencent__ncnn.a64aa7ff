@@ -904,8 +904,7 @@ static void conv3x3s2_pack1to4_sse(const Mat& bottom_blob, Mat& top_blob, const 
 
             int i = 0;
 
-            for (; i < outh; i++)
-            {
+            
                 int j = 0;
                 for (; j + 7 < outw; j += 8)
                 {
@@ -1264,7 +1263,7 @@ static void conv3x3s2_pack1to4_sse(const Mat& bottom_blob, Mat& top_blob, const 
                 r0 += tailstep;
                 r1 += tailstep;
                 r2 += tailstep;
-            }
+            
 
             k0 += 9 * 4;
         }
