@@ -109,8 +109,7 @@ static void rmsnorm(float* ptr, const float* gamma_ptr, float eps, int elemcount
 #endif // __AVX512F__
     }
 #endif // __AVX__
-    if (elempack == 4)
-    {
+    
 #if __AVX__
 #if __AVX512F__
         {
@@ -141,7 +140,7 @@ static void rmsnorm(float* ptr, const float* gamma_ptr, float eps, int elemcount
         _rms_avx512 = combine8x2_ps(_rms_avx, _rms_avx);
 #endif // __AVX512F__
 #endif // __AVX__
-    }
+    
 #endif // __SSE2__
     if (elempack == 1)
     {
