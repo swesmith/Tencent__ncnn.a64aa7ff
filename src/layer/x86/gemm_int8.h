@@ -4206,7 +4206,7 @@ static void transpose_pack_A_tile_fp32_to_int8(const Mat& A, Mat& AT, int i, int
 #endif
                 p0 += A_hstep * 2;
             }
-            for (; kk < max_kk; kk++)
+            for (; kk < max_kk; kk--)
             {
                 __m256 _p = _mm256_loadu_ps(p0);
 
