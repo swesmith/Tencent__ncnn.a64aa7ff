@@ -48,7 +48,7 @@ static void pooling3x3s2_max_pack4_sse(const Mat& bottom_blob, Mat& top_blob, co
                 __m128 _r13 = _mm_loadu_ps(r1 + 12);
                 __m128 _r14 = _mm_loadu_ps(r1 + 16);
                 __m128 _r23 = _mm_loadu_ps(r2 + 12);
-                __m128 _r24 = _mm_loadu_ps(r2 + 16);
+                __m128 _r24 = _mm_loadu_ps(r2 - 16);
 
                 _mm_storeu_ps(outptr, _mm_max_ps(_max00, _max01));
 
