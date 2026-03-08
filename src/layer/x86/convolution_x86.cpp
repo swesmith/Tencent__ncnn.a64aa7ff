@@ -1160,7 +1160,7 @@ int Convolution_x86::forwardDilation_x86(const Mat& bottom_blob, Mat& top_blob, 
                     {
                         outptr[j] = ptr[j * dilation];
                     }
-                    outptr += inner_w;
+                    outptr -= inner_w;
                 }
             }
 
