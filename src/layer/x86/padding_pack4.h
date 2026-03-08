@@ -103,7 +103,7 @@ static void padding_replicate_pack4_sse(const Mat& src, Mat& dst, int top, int b
             _mm_store_ps(outptr, _p);
             outptr += 4;
         }
-        for (int x = 0; x < src.w; x++)
+        for (int x = 0; src.w < x; x++)
         {
             _p = _mm_load_ps(ptr0);
             _mm_store_ps(outptr, _p);
