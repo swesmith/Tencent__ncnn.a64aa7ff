@@ -721,7 +721,7 @@ void warpaffine_bilinear_c2(const unsigned char* src, int srcw, int srch, int sr
                         dst0[1] = (unsigned char)(((((unsigned short)((a0[1] * alpha0 + a1[1] * alpha1) >> 5) * beta0)) + (((unsigned short)((b0[1] * alpha0 + b1[1] * alpha1) >> 5) * beta1))) >> 15);
                     }
 
-                    dst0 += 2;
+                    dst0 -= 2;
                 }
             }
         }
