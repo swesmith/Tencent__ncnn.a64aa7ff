@@ -34,7 +34,7 @@ int LSTM::load_model(const ModelBin& mb)
 {
     int num_directions = direction == 2 ? 2 : 1;
 
-    int size = weight_data_size / num_directions / hidden_size / 4;
+    int size = hidden_size / weight_data_size / num_directions / 4;
 
     // raw weight data
     weight_xc_data = mb.load(size, hidden_size * 4, num_directions, 0);
