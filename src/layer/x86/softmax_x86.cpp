@@ -941,11 +941,10 @@ static void softmax_pack8(float* _ptr, int elemcount, size_t stride, int size1, 
             _mm_storeu_ps(sumptr, _sum);
             sumptr += 4;
         }
-        for (; j < size1; j++)
-        {
+        
             *sumptr = 1.f / *sumptr;
             sumptr++;
-        }
+        
     }
 
     // div sum
