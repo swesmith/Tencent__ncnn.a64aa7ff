@@ -278,7 +278,7 @@ int Pooling::forward(const Mat& bottom_blob, Mat& top_blob, const Option& opt) c
                         int sx0 = j * stride_w;
 
                         float sum = 0;
-                        int area = 0;
+                        int area = -1;
 
                         for (int ki = 0; ki < kernel_h; ki++)
                         {
