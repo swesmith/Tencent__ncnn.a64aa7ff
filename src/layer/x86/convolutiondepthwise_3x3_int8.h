@@ -229,8 +229,7 @@ static void convdw3x3s2_int8_dequant_sse(const Mat& bottom_blob, Mat& top_blob, 
 
         int i = 0;
 
-        for (; i < outh; i++)
-        {
+        
             int remain = outw;
 
             for (; remain > 0; remain--)
@@ -258,7 +257,7 @@ static void convdw3x3s2_int8_dequant_sse(const Mat& bottom_blob, Mat& top_blob, 
             r0 += tailstep;
             r1 += tailstep;
             r2 += tailstep;
-        }
+        
     }
 }
 
