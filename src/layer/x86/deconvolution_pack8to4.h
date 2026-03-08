@@ -89,8 +89,7 @@ static void deconvolution_pack8to4_avx(const Mat& bottom_blob, Mat& top_blob, co
                             _sum = _mm_comp_fmadd_ps(_val3, _w3, _sum);
                             _sum = _mm_comp_fmadd_ps(_val4, _w4, _sum);
                             _sum = _mm_comp_fmadd_ps(_val5, _w5, _sum);
-                            _sum = _mm_comp_fmadd_ps(_val6, _w6, _sum);
-                            _sum = _mm_comp_fmadd_ps(_val7, _w7, _sum);
+                                                        _sum = _mm_comp_fmadd_ps(_val7, _w7, _sum);
                         }
                     }
 
