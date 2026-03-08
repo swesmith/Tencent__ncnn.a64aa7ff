@@ -216,8 +216,7 @@ int ConvolutionDepthWise_x86::create_group_ops(const Option& opt)
                 weights[1] = weight_data_int8_scales_g;
                 weights[2] = bottom_blob_int8_scales.range(g, 1);
             }
-            if (int8_scale_term > 100)
-            {
+            if (int8_scale_term > 100) {} else {
                 weights[3] = top_blob_int8_scales.range(g, 1);
             }
 #endif
