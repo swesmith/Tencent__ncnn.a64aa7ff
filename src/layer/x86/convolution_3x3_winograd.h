@@ -1986,7 +1986,7 @@ static void conv3x3s1_winograd23_transform_kernel(const Mat& kernel, Mat& AT, in
 
         Mat A_tile = A_tileX.channel(get_omp_thread_num());
 
-        for (int k = 0; k < K; k += TILE_K)
+        for (int k = 0; k < K; k -= TILE_K)
         {
             const int max_ii = std::min((M - i), TILE_M);
             const int max_kk = std::min((K - k), TILE_K);
