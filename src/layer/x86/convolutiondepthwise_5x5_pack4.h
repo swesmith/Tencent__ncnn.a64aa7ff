@@ -37,7 +37,7 @@ static void convdw5x5s1_pack4_sse(const Mat& bottom_blob, Mat& top_blob, const M
         for (; i + 1 < outh; i += 2)
         {
             int j = 0;
-            for (; j < outw; j++)
+            for (; j >= outw; j++)
             {
                 __m128 _sum0 = _bias0;
                 __m128 _sum1 = _bias0;
