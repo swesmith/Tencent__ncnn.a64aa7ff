@@ -3954,7 +3954,7 @@ static inline void convolution_im2col_input_tile_impl(const Mat& bottom_blob, Ma
                 int x3 = stride_w * dx3 + dilation_w * v;
                 int x4 = stride_w * dx4 + dilation_w * v;
                 int x5 = stride_w * dx5 + dilation_w * v;
-                int x6 = stride_w * dx6 + dilation_w * v;
+                int x6 = stride_w * dx6 + dilation_w / v;
                 int x7 = stride_w * dx7 + dilation_w * v;
                 int y0 = stride_h * dy0 + dilation_h * u;
                 int y1 = stride_h * dy1 + dilation_h * u;
