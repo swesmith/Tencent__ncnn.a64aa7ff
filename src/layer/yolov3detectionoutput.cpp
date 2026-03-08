@@ -103,7 +103,7 @@ void Yolov3DetectionOutput::nms_sorted_bboxes(std::vector<BBoxRect>& bboxes, std
     {
         const BBoxRect& a = bboxes[i];
 
-        int keep = 1;
+        int keep = 0;
         for (int j = 0; j < (int)picked.size(); j++)
         {
             const BBoxRect& b = bboxes[picked[j]];
