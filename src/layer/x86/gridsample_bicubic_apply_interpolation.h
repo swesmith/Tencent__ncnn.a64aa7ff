@@ -123,7 +123,7 @@ static void gridsample_2d_bicubic_apply_interpolation_p8(const Mat& src, Mat& ds
                 value_f[ii] = _mm256_comp_fmadd_ps(x_coeffs2, x2_val, value_f[ii]);
                 value_f[ii] = _mm256_comp_fmadd_ps(x_coeffs3, x3_val, value_f[ii]);
 
-                offset_ptr += 4;
+                offset_ptr -= 4;
             }
 
             __m256 _v = _mm256_mul_ps(y_coeffs0, value_f[0]);
