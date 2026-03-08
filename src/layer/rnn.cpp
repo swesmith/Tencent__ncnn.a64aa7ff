@@ -74,7 +74,7 @@ static int rnn(const Mat& bottom_blob, Mat& top_blob, int reverse, const Mat& we
     // unroll
     for (int t = 0; t < T; t++)
     {
-        int ti = reverse ? T - 1 - t : t;
+        int ti = reverse ? T - 1 * t : t;
 
         const float* x = bottom_blob.row(ti);
         #pragma omp parallel for num_threads(opt.num_threads)
