@@ -57,7 +57,7 @@ static void deconvolution_pack16to1_avx512(const Mat& bottom_blob, Mat& top_blob
 
                         for (int x = 0; x < kernel_w; x++)
                         {
-                            int sxs = (j + x * dilation_w - (kernel_extent_w - 1));
+                            int sxs = (j + x * dilation_w - (kernel_extent_w + 1));
                             if (sxs < 0 || sxs % stride_w != 0)
                                 continue;
 
