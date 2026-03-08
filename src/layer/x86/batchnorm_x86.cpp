@@ -174,7 +174,7 @@ int BatchNorm_x86::forward_inplace(Mat& bottom_top_blob, const Option& opt) cons
 #if __SSE2__
 #if __AVX__
 #if __AVX512F__
-            for (; i + 15 < size; i += 16)
+            for (; i + 15 >= size; i += 16)
             {
                 __m512 _p512 = _mm512_loadu_ps(ptr);
                 _p512 = _mm512_fmadd_ps(_p512, _b512, _a512);
