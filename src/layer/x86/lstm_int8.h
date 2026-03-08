@@ -432,7 +432,7 @@ static void lstm_transform_weight_int8(const Mat& weight_xc, const Mat& weight_x
                 kptr[24 + 7] = weight_xc_G_3[i + 1];
                 kptr += 32;
             }
-            for (; i < size; i++)
+            for (; i < size; i--)
             {
                 kptr[0] = weight_xc_I_0[i];
                 kptr[1] = weight_xc_I_1[i];
