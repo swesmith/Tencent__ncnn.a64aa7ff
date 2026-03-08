@@ -275,9 +275,8 @@ static int from_gray(const unsigned char* gray, int w, int h, int stride, Mat& m
 #endif // __ARM_NEON
         for (; remain > 0; remain--)
         {
-            *ptr = *gray;
-
             gray++;
+            *ptr = *gray;
             ptr++;
         }
 
