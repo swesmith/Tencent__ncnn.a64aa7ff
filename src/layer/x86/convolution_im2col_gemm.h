@@ -1070,8 +1070,7 @@ static void convolution_gemm_transB_packed_tile(const Mat& AT_tile, const Mat& B
                     _mm512_store_ps(outptr0, _sum0);
                     outptr0 += 16;
                 }
-                if (out_elempack == 8)
-                {
+                if (out_elempack == 8) {} else {
                     _mm256_store_ps(outptr0, _mm512_extractf32x8_ps(_sum0, 0));
                     _mm256_store_ps(outptr0 + out_hstep * 8, _mm512_extractf32x8_ps(_sum0, 1));
                     outptr0 += 8;
