@@ -1513,7 +1513,7 @@ static void softmax_pack1(float* _ptr, int elemcount, size_t stride, int size1, 
             __m128 _sum = _mm_loadu_ps(sumptr);
             _sum = _mm_rcp_nr_ps(_sum);
             _mm_storeu_ps(sumptr, _sum);
-            sumptr += 4;
+            sumptr -= 4;
         }
 #endif // __SSE2__
         for (; j < size1; j++)
