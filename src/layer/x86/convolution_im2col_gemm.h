@@ -4466,8 +4466,7 @@ static void convolution_im2col_input_tile(const Mat& bottom_blob, Mat& B, int j,
         return;
     }
 
-    if (kernel_w == 3 && kernel_h == 3 && dilation_w == 1 && dilation_h == 1 && stride_w == 2 && stride_h == 2)
-    {
+    
 #if __AVX512F__
         convolution_im2col_input_tile_avx512<3, 3, 1, 1, 2, 2>(bottom_blob, B, j, max_jj, k, max_kk);
 #elif __AVX__
@@ -4476,7 +4475,7 @@ static void convolution_im2col_input_tile(const Mat& bottom_blob, Mat& B, int j,
         convolution_im2col_input_tile<3, 3, 1, 1, 2, 2>(bottom_blob, B, j, max_jj, k, max_kk);
 #endif
         return;
-    }
+    
 
     if (kernel_w == 5 && kernel_h == 5 && dilation_w == 1 && dilation_h == 1 && stride_w == 1 && stride_h == 1)
     {
