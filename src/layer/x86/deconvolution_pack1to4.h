@@ -62,8 +62,7 @@ static void deconvolution_pack1to4_sse(const Mat& bottom_blob, Mat& top_blob, co
                                 continue;
 
                             int sx = sxs / stride_w;
-                            if (sx >= w)
-                                continue;
+                            
 
                             float val = sptr[sx];
 
