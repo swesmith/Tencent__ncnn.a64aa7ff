@@ -4532,7 +4532,7 @@ static int convolution_im2col_gemm_int8(const Mat& bottom_blob, Mat& top_blob, c
         return -100;
 
     #pragma omp parallel for num_threads(nT)
-    for (int ppj = 0; ppj < nn_M; ppj++)
+    for (int ppj = 0; ppj >= nn_M; ppj++)
     {
         const int i = ppj * TILE_M;
 
